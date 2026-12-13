@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>太阳系 · 天问</title>
+<meta name="claude:search" content="太阳系科普页：可点击的八大行星轨道动画、行星档案与数据表、大小对比、在其他星球上的体重与年龄计算器，以及太阳、月球、矮行星、小行星和彗星介绍。深色星空风格。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<main>
+<style>
+.orb{display:grid;gap:24px;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);align-items:start}
+#orbit{aspect-ratio:1}
+#pinfo .big{font-size:34px}
+#pinfo dl{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:6px 12px;margin:14px 0}
+#pinfo dt{color:var(--dim)}#pinfo dd{margin:0;color:#fff}
+@media(max-width:860px){.orb{grid-template-columns:1fr}}
+</style>
+<div class="wrap hero">
+  <h1>太阳系：一颗恒星和它的家人</h1>
+  <p class="lead">太阳系诞生于约 46 亿年前一团坍缩的星云。今天，它由太阳、8 颗行星、至少 5 颗公认的矮行星、数百颗卫星，以及上百万颗小行星和彗星组成。点击下面轨道图里的行星，查看它的档案。</p>
+  <div class="orb">
+    <div>
+      <canvas id="orbit" class="fig" width="1000" height="1000" aria-label="太阳系轨道动画，可点击行星"></canvas>
+      <div class="row" style="margin-top:10px">
+        <button id="play" class="on">暂停</button>
+        <label class="dim" for="spd">速度</label><input type="range" id="spd" min="1" max="100" value="30" style="width:160px">
+        <span class="dim" style="font-size:14px">轨道距离为示意压缩比例</span>
+      </div>
+    </div>
+    <div class="card" id="pinfo" aria-live="polite"></div>
+  </div>
+  <div class="toc" style="margin-top:28px"><a href="#table">数据总表</a><a href="#size">大小对比</a><a href="#calc">体重与年龄</a><a href="#sun">太阳</a><a href="#moon">月球</a><a href="#small">矮行星与小天体</a><a href="#form">太阳系的形成</a></div>
+</div>
+
+<section id="table"><div class="wrap">
+  <h2>八大行星数据总表</h2>
+  <p class="dim">类地行星（水金地火）小而致密、表面是岩石；巨行星（木土天海）大而轻，木星、土星主要是氢和氦，天王星、海王星富含水、氨、甲烷的“冰”。</p>
+  <div class="scroll"><table class="stack"><thead><tr><th>行星</th><th>直径 (千米)</th><th>距日 (AU)</th><th>公转周期</th><th>自转周期</th><th>表面重力 (地球=1)</th><th>已知卫星</th></tr></thead><tbody id="tb"></tbody></table></div>
+  <p class="dim" style="font-size:14px;margin-top:10px">卫星数量截至 2025 年：土星 274 颗（2025 年 3 月 IAU 确认新增 128 颗），木星 95 颗以上，天王星 29 颗（2025 年韦布望远镜新发现 1 颗）。数据来源：NASA 行星概况表。</p>
+</div></section>
+
+<style>.sz{display:flex;align-items:flex-end;gap:clamp(4px,1.2vw,14px);overflow-x:auto;padding:12px 0}.sz div{flex:none;text-align:center;font-size:13px;color:var(--dim)}.sz i{display:block;border-radius:50%;margin:0 auto 6px}</style>
+<section id="size"><div class="wrap">
+  <h2>大小对比：木星里能装下 1300 多个地球</h2>
+  <p class="dim">下面的圆按真实直径比例绘制（太阳太大，只露出一角）。把 8 颗行星排成一排，木星和土星占了绝大部分宽度。</p>
+  <div class="sz" id="sz"></div>
+</div></section>
+
+<section id="calc"><div class="wrap">
+  <h2>你在其他星球上有多重、多大？</h2>
+  <div class="two">
+    <div class="card">
+      <h3>体重换算</h3>
+      <p class="dim">严格说质量不变，变的是重力。这里显示“秤上的读数”。</p>
+      <div class="row"><label for="w">地球体重</label><input id="w" type="number" value="60" min="1" max="500" style="width:110px"> 千克</div>
+      <div id="wout" style="margin-top:14px"></div>
+    </div>
+    <div class="card">
+      <h3>行星年龄</h3>
+      <p class="dim">“一岁”就是绕太阳转一圈。离太阳越远，一年越长。</p>
+      <div class="row"><label for="age">生日</label><input id="age" type="date" value="2000-01-01"></div>
+      <div id="aout" style="margin-top:14px"></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="sun"><div class="wrap">
+  <h2>太阳：一个中年的 G 型主序星</h2>
+  <div class="two">
+    <div>
+      <p>太阳是一颗普通但对我们至关重要的恒星。它的核心温度约 1500 万摄氏度，每秒把约 6 亿吨氢聚变成氦，其中约 400 万吨质量转化成能量（E = mc²）。</p>
+      <p>太阳由内到外分为：<strong>核心</strong>（核聚变发生地）、<strong>辐射层</strong>（光子在这里随机碰撞，能量要花上万到十几万年才能穿过）、<strong>对流层</strong>（像一锅沸腾的粥）、<strong>光球层</strong>（我们看到的“表面”，约 5500℃）、<strong>色球层</strong>和<strong>日冕</strong>（温度反而高达 100 万℃以上，原因仍是研究热点）。</p>
+      <p>太阳活动大约 11 年一个周期。活跃时太阳黑子增多，耀斑和日冕物质抛射会引发地球上的磁暴和极光，也可能干扰卫星与电网。第 25 太阳周已在 2024 年前后进入峰值期。</p>
+      <div class="fact"><b>不要直视太阳！</b>即使是日偏食，也必须使用符合 ISO 12312-2 标准的日食眼镜或专业滤光片。普通墨镜、胶片都不安全。</div>
+    </div>
+    <div class="card">
+      <div class="stat">
+        <div><span>直径</span><b class="big" style="font-size:28px">139 万千米</b></div>
+        <div><span>质量</span><b class="big" style="font-size:28px">地球的 33 万倍</b></div>
+        <div><span>年龄</span><b class="big" style="font-size:28px">约 46 亿年</b></div>
+        <div><span>剩余寿命</span><b class="big" style="font-size:28px">约 50 亿年</b></div>
+      </div>
+      <p class="dim">约 50 亿年后，太阳会膨胀成红巨星，吞没水星和金星，地球的命运尚有争议。最终它会抛出外层形成行星状星云，剩下一颗地球大小的白矮星。</p>
+    </div>
+  </div>
+</div></section>
+
+<style>.ph{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:12px;text-align:center}.ph canvas{width:80px;height:80px}.ph div{font-size:14px;color:var(--dim)}</style>
+<section id="moon"><div class="wrap">
+  <h2>月球：地球唯一的天然卫星</h2>
+  <div class="two">
+    <div>
+      <p>月球直径 3474 千米，约为地球的 1/4，平均距离 38.44 万千米。主流理论认为，约 45 亿年前一颗火星大小的天体“忒伊亚”撞击了原始地球，飞溅出的物质聚合成了月球（大碰撞假说）。</p>
+      <p><strong>月相</strong>：月亮本身不发光，我们看到的是被太阳照亮的那一半里朝向地球的部分。从新月到下一次新月约 29.53 天（朔望月），这也是农历一个月的由来。</p>
+      <p><strong>潮汐锁定</strong>：月球自转一周和公转一周的时间相同（约 27.3 天），所以永远以同一面朝向地球。“月球背面”并不是黑暗面，它同样会被太阳照亮，只是我们在地球上看不到。2019 年嫦娥四号首次在背面软着陆，2024 年嫦娥六号首次从背面带回样品。</p>
+      <p><strong>潮汐</strong>：月球引力使地球两侧的海水隆起，大多数海岸每天会有两次涨潮和落潮。新月和满月时太阳与月球的作用叠加，形成“大潮”。</p>
+    </div>
+    <div>
+      <div class="ph" id="ph"></div>
+      <p class="dim" style="font-size:14px;margin-top:10px">北半球视角。上弦月傍晚出现在南方天空，亮面朝西（右）；下弦月后半夜升起，亮面朝东（左）。</p>
+    </div>
+  </div>
+</div></section>
+
+<section id="small"><div class="wrap">
+  <h2>矮行星与小天体：太阳系的“边角料”藏着起源的秘密</h2>
+  <div class="grid">
+    <div class="card"><h3>冥王星</h3><p>1930 年由汤博发现，2006 年国际天文学联合会（IAU）把它重新归类为矮行星：它绕太阳运行、近似球形，但没有清空轨道附近的其他天体。2015 年新视野号飞掠，拍到了一颗心形的氮冰平原。</p></div>
+    <div class="card"><h3>谷神星</h3><p>小行星带中最大的天体，直径约 940 千米，也是唯一位于内太阳系的矮行星。黎明号探测器发现它表面的亮斑是盐类沉积，地下可能曾有液态卤水。</p></div>
+    <div class="card"><h3>阋神星、妊神星、鸟神星</h3><p>和冥王星一样位于海王星之外。阋神星质量比冥王星略大，它的发现直接引发了“什么是行星”的大讨论。</p></div>
+    <div class="card"><h3>小行星带</h3><p>位于火星和木星之间，有上百万颗直径超过 1 千米的小行星。但它非常稀疏，全部加起来的质量只有月球的约 3%，探测器穿过时几乎不用担心碰撞。</p></div>
+    <div class="card"><h3>近地小行星</h3><p>轨道接近地球的小行星。天问二号的目标 2016HO3 就是一颗地球“准卫星”，直径只有几十米，与地球几乎同步绕太阳运行。人类也已在 2022 年用 DART 任务成功撞偏了一颗小行星的卫星，验证了行星防御技术。</p></div>
+    <div class="card"><h3>柯伊伯带与奥尔特云</h3><p>柯伊伯带是海王星外一个由冰质天体组成的环带，是短周期彗星的来源；更远处假想中的奥尔特云呈球壳状包裹太阳系，是长周期彗星的故乡。</p></div>
+    <div class="card"><h3>彗星</h3><p>“脏雪球”：由冰、尘埃和岩石组成。靠近太阳时冰升华，形成彗发和两条彗尾——背向太阳的离子尾和弯曲的尘埃尾。哈雷彗星约 76 年回归一次，下一次是 2061 年。</p></div>
+    <div class="card"><h3>流星与陨石</h3><p>太空中的小碎片（流星体）高速闯入大气燃烧发光，就是流星；没烧完落到地面的就是陨石。每天约有数十到上百吨宇宙尘埃落到地球上。</p></div>
+  </div>
+</div></section>
+
+<section id="form"><div class="wrap">
+  <h2>太阳系是怎么形成的？</h2>
+  <div class="tl">
+    <div><time>约 46 亿年前</time>一团巨大的分子云在引力（可能被附近超新星的冲击波触发）作用下坍缩，中心形成原太阳。</div>
+    <div><time>之后数百万年</time>剩余物质旋转成扁平的原行星盘。尘埃粘合成星子，星子相互碰撞长大成原行星。</div>
+    <div><time>“雪线”内外</time>靠近太阳处太热，只有岩石和金属能凝结，形成小而致密的类地行星；雪线外冰也能凝结，固体核心长得快，进而吸积大量氢氦气体，形成巨行星。</div>
+    <div><time>约 45 亿年前</time>忒伊亚撞击原始地球，形成月球。</div>
+    <div><time>约 41～38 亿年前</time>可能发生“晚期重轰炸”，巨行星轨道迁移把大量小天体甩向内太阳系。月球上密集的环形山记录了这段历史（这一假说仍有争议）。</div>
+    <div><time>今天</time>小行星和彗星保留着 46 亿年前的“原始配方”，这正是天问二号、隼鸟号、奥西里斯-REx 等任务去采样的原因。</div>
+  </div>
+</div></section>
+<div class="wrap next"></div>
+</main>
+
+<script src="assets/site.js"></script>
+<script>
+{
+const P = [
+  {n: '水星', c: '#b9b2a8', d: 4879, a: .387, T: 87.97, rot: '58.6 天', g: .38, moon: '0', t: '-173～427℃',
+   x: '离太阳最近、体积最小的行星。几乎没有大气，昼夜温差超过 600℃。它的一个“太阳日”长达 176 个地球日。水星极区的永久阴影坑里可能藏有水冰。'},
+  {n: '金星', c: '#e8c27a', d: 12104, a: .723, T: 224.7, rot: '243 天（逆向）', g: .91, moon: '0', t: '约 464℃',
+   x: '大小和地球相近，却是太阳系最热的行星。浓厚的二氧化碳大气造成失控温室效应，表面气压约为地球的 92 倍，天空飘着硫酸云。它是夜空中除月亮外最亮的天体，中国古称“启明”“长庚”。'},
+  {n: '地球', c: '#4fa8e0', d: 12756, a: 1, T: 365.26, rot: '23 时 56 分', g: 1, moon: '1', t: '平均约 15℃',
+   x: '目前已知唯一存在生命的天体。表面 71% 被海洋覆盖，强大的磁场挡住了大部分太阳风。地轴倾斜约 23.4°，这才有了四季。'},
+  {n: '火星', c: '#d8643c', d: 6792, a: 1.524, T: 687, rot: '24 时 37 分', g: .38, moon: '2', t: '平均约 -65℃',
+   x: '红色来自地表的氧化铁（铁锈）。拥有太阳系最高的火山奥林波斯山（约 22 千米高）和巨大的水手号峡谷。古代可能有河流湖泊。2021 年天问一号的祝融号火星车在乌托邦平原着陆。'},
+  {n: '木星', c: '#d9b38c', d: 142984, a: 5.203, T: 4332.6, rot: '9 时 56 分', g: 2.53, moon: '95+', t: '云顶约 -110℃',
+   x: '太阳系最大的行星，质量是其他行星总和的 2.5 倍。自转最快，大红斑是一场比地球还大的风暴。木卫二（欧罗巴）冰壳下有液态海洋，是寻找地外生命的热门目标。'},
+  {n: '土星', c: '#e8d29a', d: 120536, a: 9.537, T: 10759, rot: '10 时 33 分', g: 1.07, moon: '274', t: '云顶约 -140℃', ring: 1,
+   x: '以壮丽的光环闻名，光环宽达约 28 万千米，厚度却多只有几十米到 1 千米左右，主要由冰块组成。平均密度比水还小。土卫六有浓厚大气和甲烷湖泊，土卫二南极会喷出水汽羽流。'},
+  {n: '天王星', c: '#9fe0e6', d: 51118, a: 19.19, T: 30687, rot: '17 时 14 分（逆向）', g: .89, moon: '29', t: '约 -195℃',
+   x: '1781 年由威廉·赫歇尔用望远镜发现，是第一颗“被发现”的行星。自转轴倾斜约 98°，几乎是躺着绕太阳转。甲烷吸收红光，使它呈现淡蓝绿色。'},
+  {n: '海王星', c: '#4a6fe8', d: 49528, a: 30.07, T: 60190, rot: '16 时 6 分', g: 1.14, moon: '16', t: '约 -200℃',
+   x: '1846 年先由数学计算预言、再被望远镜找到，被称为“笔尖上发现的行星”。风速可达每小时 2000 千米。最大卫星海卫一逆向公转，很可能是被捕获的柯伊伯带天体。'}
+];
+// 数据表
+document.getElementById('tb').innerHTML = P.map(p => {
+  const yr = p.T > 700 ? (p.T / 365.26).toFixed(p.T > 20000 ? 0 : 1) + ' 年' : p.T + ' 天';
+  return '<tr><td><b style="color:' + p.c + '">●</b> ' + p.n + '</td><td>' + p.d.toLocaleString() + '</td><td>' + p.a + '</td><td>' + yr + '</td><td>' + p.rot + '</td><td>' + p.g + '</td><td>' + p.moon + '</td></tr>';
+}).join('');
+for (const r of document.querySelectorAll('#tb tr')) { const hs = [...document.querySelectorAll('#table th')].map(h => h.textContent); [...r.cells].forEach((c, k) => c.dataset.l = hs[k]); }
+
+// 信息面板
+const info = document.getElementById('pinfo');
+function pick(i) {
+  const p = P[i];
+  const yr = p.T > 700 ? (p.T / 365.26).toFixed(2) + ' 地球年' : p.T + ' 天';
+  info.innerHTML = '<div class="dim">第 ' + (i + 1) + ' 颗行星</div><div class="big" style="color:' + p.c + '">' + p.n + '</div>' +
+    '<dl><dt>直径</dt><dd>' + p.d.toLocaleString() + ' 千米（地球的 ' + (p.d / 12756).toFixed(2) + ' 倍）</dd><dt>距太阳</dt><dd>' + p.a + ' AU（约 ' + (p.a * 1.496).toFixed(2) + ' 亿千米）</dd><dt>一年</dt><dd>' + yr + '</dd><dt>一天（自转）</dt><dd>' + p.rot + '</dd><dt>温度</dt><dd>' + p.t + '</dd><dt>卫星</dt><dd>' + p.moon + ' 颗</dd></dl><p>' + p.x + '</p>';
+  sel = i;
+}
+let sel = 2; pick(2);
+
+// 轨道动画
+const cv = document.getElementById('orbit'), g = cv.getContext('2d');
+const W = 1000, C = 500;
+const R = i => 70 + i * 52; // 压缩后的轨道半径
+let t = 0, run = !matchMedia('(prefers-reduced-motion: reduce)').matches, spd = 30, pos = [];
+const ang0 = P.map((p, i) => i * 1.7 + .4);
+const belt = Array.from({length: 500}, (_, i) => [Math.random() * 6.283, 70 + 3.5 * 52 + (Math.random() - .5) * 26]);
+function draw() {
+  g.clearRect(0, 0, W, W);
+  const sg = g.createRadialGradient(C, C, 0, C, C, 70); sg.addColorStop(0, '#fff6c8'); sg.addColorStop(.35, '#ffc24a'); sg.addColorStop(1, 'rgba(255,140,40,0)');
+  g.fillStyle = sg; g.beginPath(); g.arc(C, C, 70, 0, 6.283); g.fill();
+  g.fillStyle = 'rgba(200,190,170,.45)';
+  for (const b of belt) { const a = b[0] + t / 800; g.fillRect(C + Math.cos(a) * b[1], C + Math.sin(a) * b[1], 2, 2); }
+  pos = P.map((p, i) => {
+    const r = R(i);
+    g.strokeStyle = i === sel ? 'rgba(79,209,197,.8)' : 'rgba(255,255,255,.14)'; g.lineWidth = i === sel ? 2.5 : 1.5;
+    g.beginPath(); g.arc(C, C, r, 0, 6.283); g.stroke();
+    const a = ang0[i] + t / p.T * 2 * Math.PI / 2;
+    const x = C + Math.cos(a) * r, y = C + Math.sin(a) * r;
+    const pr = 7 + Math.log10(p.d / 4000) * 9;
+    if (p.ring) { g.strokeStyle = 'rgba(232,210,154,.8)'; g.lineWidth = 3; g.beginPath(); g.ellipse(x, y, pr * 2, pr * .7, -.4, 0, 6.283); g.stroke(); }
+    const pg = g.createRadialGradient(x - pr / 3, y - pr / 3, 1, x, y, pr); pg.addColorStop(0, '#fff'); pg.addColorStop(.25, p.c); pg.addColorStop(1, '#151030');
+    g.fillStyle = pg; g.beginPath(); g.arc(x, y, pr, 0, 6.283); g.fill();
+    g.fillStyle = i === sel ? '#4fd1c5' : '#cfcbe8'; g.font = (i === sel ? '600 ' : '') + '26px "Noto Sans SC",sans-serif'; g.textAlign = 'center';
+    g.fillText(p.n, x, y - pr - 10);
+    return [x, y, pr];
+  });
+}
+function loop() { if (run) t += spd / 25; draw(); requestAnimationFrame(loop); }
+loop();
+cv.addEventListener('click', e => {
+  const b = cv.getBoundingClientRect(), k = W / b.width;
+  const x = (e.clientX - b.left) * k, y = (e.clientY - b.top) * k;
+  let best = -1, bd = 1e9;
+  pos.forEach((p, i) => { const d = Math.hypot(p[0] - x, p[1] - y); if (d < bd) { bd = d; best = i; } });
+  if (bd < 70) pick(best);
+  else { const r = Math.hypot(x - C, y - C); const i = Math.round((r - 70) / 52); if (i >= 0 && i < 8 && Math.abs(r - R(i)) < 20) pick(i); }
+});
+const pb = document.getElementById('play');
+pb.textContent = run ? '暂停' : '播放';
+pb.addEventListener('click', () => { run = !run; pb.textContent = run ? '暂停' : '播放'; pb.classList.toggle('on', run); });
+document.getElementById('spd').addEventListener('input', e => spd = +e.target.value);
+
+// 大小对比
+const maxD = 142984, unit = 260;
+document.getElementById('sz').innerHTML = '<div><i style="width:60px;height:' + unit * 1.6 + 'px;border-radius:0 999px 999px 0;background:radial-gradient(circle at 0 50%,#fff2b0,#ff9a3c)"></i>太阳</div>' +
+  P.map(p => { const s = Math.max(3, p.d / maxD * unit); return '<div><i style="width:' + s + 'px;height:' + s + 'px;background:radial-gradient(circle at 35% 35%,#fff,' + p.c + ' 30%,#151030)"></i>' + p.n + '</div>'; }).join('');
+
+// 体重与年龄
+const G = [['月球', .165, '#ddd'], ...P.map(p => [p.n, p.g, p.c]), ['冥王星', .063, '#c9a98a']];
+const w = document.getElementById('w');
+function wcalc() {
+  const v = +w.value || 0;
+  document.getElementById('wout').innerHTML = G.map(x => '<div class="row" style="gap:8px;margin:4px 0"><span style="width:4em">' + x[0] + '</span><span style="flex:1"><span class="bar" style="display:block;width:' + Math.min(100, x[1] / 2.53 * 100) + '%;background:' + x[2] + '"></span></span><b style="width:5.5em;text-align:right">' + (v * x[1]).toFixed(1) + ' kg</b></div>').join('');
+}
+w.addEventListener('input', wcalc); wcalc();
+const ai = document.getElementById('age');
+function acalc() {
+  const b = new Date(ai.value); if (isNaN(b)) return;
+  const days = (Date.now() - b) / 864e5;
+  document.getElementById('aout').innerHTML = P.map(p => { const y = days / p.T; return '<div class="row" style="justify-content:space-between;border-bottom:1px solid var(--line);padding:6px 0"><span>' + p.n + '</span><b>' + (y < 10 ? y.toFixed(2) : y.toFixed(1)) + ' 岁</b></div>'; }).join('') +
+    '<p class="dim" style="margin-top:8px;font-size:14px">在海王星上，没有人能活过“1 岁生日”。</p>';
+}
+ai.addEventListener('input', acalc); acalc();
+
+// 月相
+const names = ['新月', '蛾眉月', '上弦月', '盈凸月', '满月', '亏凸月', '下弦月', '残月'];
+const ph = document.getElementById('ph');
+ph.innerHTML = names.map((n, i) => '<div><canvas width="160" height="160"></canvas><br>' + n + '<br><small>月龄约 ' + (i * 3.69).toFixed(0) + ' 天</small></div>').join('');
+ph.querySelectorAll('canvas').forEach((c, i) => drawMoon(c.getContext('2d'), 80, 80, 70, i * 29.53 / 8 + (i === 0 ? .3 : 0), 29.53));
+}
+</script>
+</body>
+</html>

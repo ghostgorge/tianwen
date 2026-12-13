@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>天文小测验 · 天问</title>
+<meta name="claude:search" content="天文知识小测验：从 30 道题的题库中随机抽 10 题，单选作答，每题即时给出解析，结束后显示得分和称号，可重新开始。深色星空风格。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<main>
+<style>
+.qz{max-width:760px}
+.prog{height:8px;background:#2a2160;border-radius:4px;overflow:hidden;margin:12px 0 22px}.prog i{display:block;height:100%;background:var(--ha);transition:width .3s}
+.opts{display:grid;gap:10px;margin:18px 0}
+.opts button{text-align:left;padding:14px 18px;font-size:17px}
+.opts button.ok{border-color:#3fd18a;background:#123a2c;color:#fff}
+.opts button.no{border-color:var(--ha);background:#3a1426;color:#fff}
+#exp{display:none}
+</style>
+<div class="wrap hero qz">
+  <h1>天文小测验</h1>
+  <p class="lead">每次从 30 道题里随机抽 10 道，涵盖太阳系、恒星、宇宙、观星和探索史。答完每题都会看到解析，不用怕答错。</p>
+  <div class="card" id="box" aria-live="polite">
+    <div class="row" style="justify-content:space-between"><span class="dim" id="qn"></span><span class="dim" id="sc"></span></div>
+    <div class="prog"><i id="bar"></i></div>
+    <h2 id="q" style="font-size:24px;line-height:1.5"></h2>
+    <div class="opts" id="opts"></div>
+    <div id="exp" class="fact"></div>
+    <div class="row"><button class="pri" id="nx" hidden>下一题 →</button></div>
+  </div>
+</div>
+<div class="wrap next"></div>
+</main>
+
+<script src="assets/site.js"></script>
+<script>
+{
+const Q = [
+  ['太阳系中卫星数量最多的行星是？', ['木星', '土星', '天王星', '海王星'], 1, '2025 年 3 月国际天文学联合会确认土星新增 128 颗卫星，总数达 274 颗，远超木星的 95 颗以上。'],
+  ['太阳光到达地球大约需要多长时间？', ['8 秒', '8 分钟', '8 小时', '8 天'], 1, '日地距离约 1.5 亿千米，光速约 30 万千米/秒，约需 8 分 20 秒。'],
+  ['太阳系中表面温度最高的行星是？', ['水星', '金星', '火星', '木星'], 1, '金星浓厚的二氧化碳大气造成失控温室效应，表面约 464℃，比离太阳更近的水星还热。'],
+  ['“光年”是什么单位？', ['时间单位', '距离单位', '亮度单位', '质量单位'], 1, '光年是光在一年中走过的距离，约 9.46 万亿千米。'],
+  ['夜空中最亮的恒星是？', ['北极星', '织女星', '天狼星', '参宿四'], 2, '天狼星视星等 -1.46，是全天最亮的恒星；北极星其实只是一颗二等星。'],
+  ['恒星的颜色主要反映了它的什么？', ['年龄', '表面温度', '距离', '自转速度'], 1, '越热越偏蓝，越冷越偏红。O、B 型是蓝色热星，M 型是红色冷星。'],
+  ['太阳属于哪一种光谱型的恒星？', ['O 型', 'A 型', 'G 型', 'M 型'], 2, '太阳是一颗 G2 型主序星，表面温度约 5772K。'],
+  ['日食只可能发生在农历的哪一天前后？', ['初一', '初八', '十五', '廿三'], 0, '日食时月球位于太阳和地球之间，此时是新月，即农历初一。'],
+  ['月全食时月亮常呈现什么颜色？', ['完全消失', '蓝色', '古铜红色', '绿色'], 2, '地球大气把阳光中的红光折射进地影，月亮呈古铜红色，俗称“血月”。'],
+  ['用北斗七星找北极星，应该延长哪两颗星的连线？', ['天枢与天璇', '玉衡与开阳', '开阳与摇光', '天权与天玑'], 0, '天璇到天枢连线向勺口方向延长约 5 倍，就找到北极星。'],
+  ['二十八宿中，“参宿”大致对应现代的哪个星座？', ['天蝎座', '猎户座', '金牛座', '大熊座'], 1, '参宿是西方白虎七宿之一，对应猎户座。“参商不相见”说的就是它与天蝎座的心宿。'],
+  ['人类首次在月球背面软着陆的探测器是？', ['阿波罗 11 号', '月神 3 号', '嫦娥四号', '嫦娥五号'], 2, '2019 年 1 月 3 日，嫦娥四号在月球背面冯·卡门撞击坑着陆。'],
+  ['嫦娥六号在 2024 年带回了来自哪里的月球样品？', ['月球正面', '月球背面', '月球北极', '月球赤道'], 1, '嫦娥六号带回 1935.3 克月球背面样品，这是人类首次月背采样返回。'],
+  ['天问二号的第一个探测目标是？', ['火星', '金星', '小行星 2016HO3', '哈雷彗星'], 2, '天问二号于 2025 年 5 月发射，2026 年 7 月与地球准卫星 2016HO3 交会，之后计划采样返回并探测主带彗星 311P。'],
+  ['冥王星在哪一年被重新归类为矮行星？', ['1930 年', '1992 年', '2006 年', '2015 年'], 2, '2006 年 IAU 通过行星定义，冥王星因未清空轨道附近区域被归为矮行星。'],
+  ['宇宙的年龄大约是？', ['46 亿年', '100 亿年', '138 亿年', '1000 亿年'], 2, '根据宇宙微波背景等观测，宇宙年龄约 138 亿年；46 亿年是太阳系的年龄。'],
+  ['在宇宙的总能量构成中，普通物质大约占多少？', ['约 5%', '约 27%', '约 68%', '约 95%'], 0, '普通物质约 5%，暗物质约 27%，暗能量约 68%。'],
+  ['银河系属于哪种星系？', ['椭圆星系', '棒旋星系', '不规则星系', '透镜状星系'], 1, '银河系中心有一根由恒星组成的“棒”，属于棒旋星系。'],
+  ['肉眼可见的最遥远天体之一、距离约 250 万光年的是？', ['猎户座大星云', '昴星团', '仙女星系', '蟹状星云'], 2, '在暗夜里，仙女星系是一团肉眼可见的椭圆光斑。'],
+  ['公元 1054 年中国记录的“天关客星”，其遗迹是？', ['猎户座大星云', '蟹状星云', '环状星云', '马头星云'], 1, '这是一次超新星爆发，遗迹为蟹状星云，中心有一颗脉冲星。'],
+  ['质量像太阳一样的恒星，最终会变成？', ['黑洞', '中子星', '白矮星', '红矮星'], 2, '类太阳恒星晚年变为红巨星，抛出外层形成行星状星云，留下白矮星。'],
+  ['视星等的数值越小，代表天体？', ['越暗', '越亮', '越远', '越热'], 1, '星等数值越小越亮，每差 5 等亮度相差 100 倍。'],
+  ['自转轴倾斜约 98°、几乎“躺着”公转的行星是？', ['木星', '土星', '天王星', '海王星'], 2, '天王星极端的倾角使它的两极轮流经历约 42 年的白昼和黑夜。'],
+  ['《授时历》测定一年为 365.2425 天，它的主要编制者是？', ['张衡', '祖冲之', '郭守敬', '沈括'], 2, '元代郭守敬与王恂等编成《授时历》，其年长与今天的格里高利历相同。'],
+  ['中国天眼 FAST 位于哪个省份？', ['云南', '贵州', '四川', '青海'], 1, 'FAST 位于贵州平塘的喀斯特洼地，口径 500 米。'],
+  ['第一张黑洞照片拍摄的是哪个星系中心的黑洞？', ['银河系', '仙女星系', 'M87', '大麦哲伦云'], 2, '2019 年事件视界望远镜公布 M87 中心黑洞的照片；2022 年又公布了银河系中心人马座 A* 的照片。'],
+  ['双子座流星雨的母天体是？', ['哈雷彗星', '小行星法厄同', '斯威夫特-塔特尔彗星', '坦普尔-塔特尔彗星'], 1, '双子座流星雨来自小行星 3200 法厄同，这在流星雨中很少见，大多数流星雨来自彗星。'],
+  ['流星雨通常在什么时候最多？', ['刚天黑时', '午夜到黎明前', '正午', '日落时'], 1, '下半夜我们位于地球迎着公转方向的一侧，像车头迎雨一样“撞上”更多流星体。'],
+  ['为什么我们总是只看到月球的同一面？', ['月球不自转', '潮汐锁定', '地球挡住了另一面', '另一面没有光照'], 1, '月球自转周期与公转周期相同（约 27.3 天），称为潮汐锁定。背面同样有白天和黑夜。'],
+  ['1995 年首次发现绕类太阳恒星运行的系外行星，名叫？', ['比邻星 b', '飞马座 51b', 'TRAPPIST-1e', '开普勒-22b'], 1, '马约尔与奎洛兹发现了飞马座 51b，并因此获得 2019 年诺贝尔物理学奖。']
+];
+let set, k, score, done, fin = false;
+const $ = id => document.getElementById(id);
+function start() {
+  set = [...Q].sort(() => Math.random() - .5).slice(0, 10).map(q => {
+    const order = q[1].map((o, i) => i).sort(() => Math.random() - .5);
+    return [q[0], order.map(i => q[1][i]), order.indexOf(q[2]), q[3]];
+  });
+  k = 0; score = 0; fin = false; show();
+}
+function show() {
+  const q = set[k]; done = false;
+  $('qn').textContent = '第 ' + (k + 1) + ' / 10 题'; $('sc').textContent = '得分 ' + score;
+  $('bar').style.width = (k * 10) + '%';
+  $('q').textContent = q[0];
+  $('opts').innerHTML = q[1].map((o, i) => '<button data-i="' + i + '">' + o + '</button>').join('');
+  $('exp').style.display = 'none'; $('nx').hidden = true;
+}
+$('opts').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || done) return;
+  done = true; const q = set[k], i = +b.dataset.i, right = i === q[2];
+  if (right) score++;
+  $('opts').querySelectorAll('button').forEach((x, j) => { if (j === q[2]) x.classList.add('ok'); else if (j === i) x.classList.add('no'); });
+  $('exp').innerHTML = '<b>' + (right ? '答对了！' : '差一点。') + '</b> ' + q[3];
+  $('exp').style.display = 'block'; $('sc').textContent = '得分 ' + score;
+  $('nx').hidden = false; $('nx').textContent = k < 9 ? '下一题 →' : '看结果';
+  $('nx').focus();
+});
+$('nx').addEventListener('click', () => {
+  if (fin) { start(); return; }
+  if (k < 9) { k++; show(); return; }
+  $('bar').style.width = '100%';
+  const title = score >= 9 ? '星际领航员' : score >= 7 ? '资深观星者' : score >= 5 ? '天文爱好者' : '星空新手';
+  $('q').textContent = '你答对了 ' + score + ' / 10 题';
+  $('opts').innerHTML = '<p class="big ha">' + title + '</p><p class="dim">' + (score >= 7 ? '厉害！去名词表看看还有哪些概念没遇到过。' : '多读几篇栏目再来挑战，每次的题目都不一样。') + '</p>';
+  $('exp').style.display = 'none'; $('qn').textContent = '测验完成';
+  $('nx').textContent = '再来一轮'; fin = true;
+});
+start();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>天问 · 天文科普</title>
+<meta name="claude:search" content="中文天文科普网站首页，带今晚月相、宇宙尺度滑块、近期天象预告和随机天文冷知识。深紫夜空配色，星空动态背景。类似天文馆导览或科普百科。">
+<meta name="description" content="天问：一个中文天文科普网站，涵盖太阳系、恒星、星系与宇宙、观星指南、天文探索史、小测验与名词表。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<main>
+<style>
+.home{display:grid;gap:28px;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);align-items:center;padding-top:48px;padding-bottom:40px}
+.tonight{background:radial-gradient(circle at 50% 38%,#2b2266,#120d2e 70%);border:1px solid var(--line);border-radius:20px;padding:22px;text-align:center}
+.tonight canvas{width:min(100%,280px);aspect-ratio:1;display:block;margin:0 auto 8px}
+.tonight .big{font-size:30px}
+@media(max-width:820px){.home{grid-template-columns:1fr}}
+</style>
+<div class="wrap home">
+  <div>
+    <h1>抬头看天，<br>宇宙比你想的更近</h1>
+    <p class="lead dim" style="font-size:19px">这里是“天问”——一座写给所有好奇者的中文天文馆。从身边的月亮，到 138 亿年前的宇宙起点，我们用图、数据和可以动手的小工具，把星空讲清楚。</p>
+    <div class="toc">
+      <a href="solar.html">太阳系八大行星</a><a href="stars.html">恒星的一生</a><a href="cosmos.html">星系与大爆炸</a>
+      <a href="sky.html">今晚怎么观星</a><a href="explore.html">从郭守敬到天问二号</a><a href="quiz.html">来做个小测验</a>
+    </div>
+  </div>
+  <div class="tonight" aria-live="polite">
+    <canvas id="moon" width="560" height="560" aria-label="今晚月相示意"></canvas>
+    <div class="dim" id="mdate"></div>
+    <div class="big" id="mname"></div>
+    <div class="dim" id="minfo"></div>
+  </div>
+</div>
+
+<style>
+.scale{display:grid;gap:24px;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);align-items:center}
+#scv{aspect-ratio:1.3}
+.scale .lbl{font-size:15px;color:var(--dim)}
+@media(max-width:820px){.scale{grid-template-columns:1fr}}
+</style>
+<section id="scale"><div class="wrap">
+  <h2>宇宙尺度之旅：每一步放大十几到上千倍</h2>
+  <p class="dim">拖动滑块，从一个人出发，一直走到可观测宇宙的边缘。注意每一步跨越的倍数——宇宙的大，是一层套一层的大。</p>
+  <div class="scale">
+    <div>
+      <div class="lbl" id="sstep"></div>
+      <div class="big" id="sname"></div>
+      <p id="sdesc" style="margin-top:10px"></p>
+      <div class="fact" id="ssize"></div>
+      <input type="range" id="srange" min="0" max="11" value="0" aria-label="尺度">
+      <div class="row" style="margin-top:10px"><button id="sprev">← 缩小</button><button id="snext" class="pri">放大 →</button></div>
+    </div>
+    <canvas id="scv" class="fig" width="900" height="690" aria-label="尺度示意图"></canvas>
+  </div>
+</div></section>
+
+<section id="topics"><div class="wrap">
+  <h2>七个栏目，读完就是半个天文爱好者</h2>
+  <div class="grid" id="cards"></div>
+</div></section>
+
+<style>
+.ev{display:grid;grid-template-columns:7em minmax(0,1fr) auto;gap:6px 16px;padding:14px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.ev b{color:#fff}.ev .cd{color:var(--o3);font-size:14px;white-space:nowrap}
+@media(max-width:600px){.ev{grid-template-columns:1fr auto}.ev .d{grid-column:1/-1;color:var(--ha)}}
+</style>
+<section id="events"><div class="wrap">
+  <h2>接下来值得一看的天象</h2>
+  <p class="dim">按今天的日期自动排列。可见范围因地而异，日食请务必使用专业减光镜。</p>
+  <div id="evlist"></div>
+  <p class="dim" style="font-size:14px;margin-top:12px">资料：Star Walk 2027 天文日历、中国天文年历、新华社“星空有约”。</p>
+</div></section>
+
+<section id="facts"><div class="wrap">
+  <h2>你知道吗？</h2>
+  <div class="card" style="max-width:780px">
+    <p class="big" style="font-size:24px;line-height:1.5" id="fact"></p>
+    <button id="fbtn" class="pri">再来一条</button>
+  </div>
+</div></section>
+</main>
+
+<script src="assets/site.js"></script>
+<script>
+{
+// 今晚月相
+const now = new Date();
+const m = moonPhase(now);
+const mc = document.getElementById('moon').getContext('2d');
+drawMoon(mc, 280, 280, 230, m.age, m.syn);
+document.getElementById('mdate').textContent = now.getFullYear() + ' 年 ' + (now.getMonth() + 1) + ' 月 ' + now.getDate() + ' 日 · 今晚的月亮';
+document.getElementById('mname').textContent = m.name;
+const toFull = ((14.77 - m.age) + m.syn) % m.syn;
+document.getElementById('minfo').textContent = '月龄 ' + m.age.toFixed(1) + ' 天 · 照亮约 ' + Math.round(m.frac * 100) + '% · 距下次满月约 ' + Math.round(toFull) + ' 天';
+
+// 尺度之旅
+const S = [
+  ['一个人', '约 1.7 米', '一切从你开始。你的身体里的碳、氧、铁，几乎都来自很久以前恒星内部的核聚变。', 1.7],
+  ['珠穆朗玛峰', '8848.86 米', '地球最高峰，但放到地球上，它比篮球表面的纹路还要浅。', 8848.86],
+  ['地球', '直径 12,742 千米', '我们唯一已知有生命的星球。光绕地球一圈只要约 0.13 秒。', 1.2742e7],
+  ['地月系统', '平均距离 38.4 万千米', '中间能并排放下太阳系其余七颗行星。光从月球到地球约 1.3 秒。', 3.844e8],
+  ['太阳', '直径约 139 万千米', '能装下约 130 万个地球，占太阳系总质量的 99.86%。', 1.39e9],
+  ['地球轨道', '1 天文单位 ≈ 1.496 亿千米', '日地平均距离被定义为 1 天文单位（AU）。阳光走完它需要约 8 分 20 秒。', 1.496e11],
+  ['太阳系行星区', '海王星轨道约 30 AU', '海王星离太阳约 45 亿千米，阳光到那里要 4 个多小时。', 4.5e12],
+  ['奥尔特云', '可能延伸到 10 万 AU', '彗星的“老家”，一个包围太阳系的冰质天体球壳，至今没有被直接观测到。', 1.5e16],
+  ['最近的恒星', '比邻星，4.24 光年', '1 光年约 9.46 万亿千米。以旅行者 1 号的速度要飞 7 万多年。', 4.0e16],
+  ['银河系', '直径约 10 万光年', '一个棒旋星系，有 1000 亿到 4000 亿颗恒星。太阳在离中心约 2.6 万光年的猎户臂上。', 9.46e20],
+  ['本星系群', '直径约 1000 万光年', '银河系、仙女星系（250 万光年外）、三角星系和几十个矮星系组成的小家庭。', 9.46e22],
+  ['可观测宇宙', '直径约 930 亿光年', '宇宙年龄 138 亿年，但空间一直在膨胀，所以我们能看到的最远处，现在已在 465 亿光年外。', 8.8e26]
+];
+const sr = document.getElementById('srange'), sc = document.getElementById('scv').getContext('2d');
+function fmtM(x) {
+  const e = Math.floor(Math.log10(x)); const b = x / 10 ** e;
+  return e < 3 ? x.toFixed(1) + ' 米' : b.toFixed(2) + ' × 10<sup>' + e + '</sup> 米';
+}
+function show(k) {
+  const s = S[k];
+  sr.value = k;
+  document.getElementById('sstep').textContent = '第 ' + (k + 1) + ' / ' + S.length + ' 站';
+  document.getElementById('sname').textContent = s[0];
+  document.getElementById('sdesc').textContent = s[2];
+  const prev = k ? '，是上一站的约 ' + Math.round(s[3] / S[k - 1][3]).toLocaleString() + ' 倍' : '';
+  document.getElementById('ssize').innerHTML = '<b>' + s[1] + '</b><br>约 ' + fmtM(s[3]) + prev;
+  scene(k);
+}
+function scene(k) {
+  const W = 900, H = 690, cx = W / 2, cy = H / 2;
+  sc.clearRect(0, 0, W, H);
+  sc.fillStyle = '#0a0720'; sc.fillRect(0, 0, W, H);
+  for (let i = 0; i < 160; i++) { const a = Math.sin(i * 91.7) * 1e4, b = Math.sin(i * 37.3) * 1e4; sc.fillStyle = 'rgba(255,255,255,' + (.2 + (i % 5) / 8) + ')'; sc.fillRect((a - Math.floor(a)) * W, (b - Math.floor(b)) * H, 1.5, 1.5); }
+  const glow = (x, y, r, c) => { const gr = sc.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, c); gr.addColorStop(1, 'rgba(0,0,0,0)'); sc.fillStyle = gr; sc.beginPath(); sc.arc(x, y, r, 0, 6.283); sc.fill(); };
+  const ball = (x, y, r, c1, c2) => { const gr = sc.createRadialGradient(x - r * .35, y - r * .35, r * .1, x, y, r); gr.addColorStop(0, c1); gr.addColorStop(1, c2); sc.fillStyle = gr; sc.beginPath(); sc.arc(x, y, r, 0, 6.283); sc.fill(); };
+  const ring = (r, c, w = 1.5) => { sc.strokeStyle = c; sc.lineWidth = w; sc.beginPath(); sc.arc(cx, cy, r, 0, 6.283); sc.stroke(); };
+  const label = (t, x, y) => { sc.fillStyle = '#eceaf7'; sc.font = '26px "Noto Sans SC",sans-serif'; sc.textAlign = 'center'; sc.fillText(t, x, y); };
+  if (k === 0) { sc.fillStyle = '#ff6b8b'; sc.beginPath(); sc.arc(cx, cy - 150, 34, 0, 6.283); sc.fill(); sc.fillRect(cx - 30, cy - 105, 60, 150); sc.fillRect(cx - 30, cy + 45, 24, 130); sc.fillRect(cx + 6, cy + 45, 24, 130); label('1.7 米', cx, H - 40); }
+  if (k === 1) { sc.fillStyle = '#4b3f8f'; sc.beginPath(); sc.moveTo(60, H - 80); sc.lineTo(cx, 120); sc.lineTo(W - 60, H - 80); sc.fill(); sc.fillStyle = '#f3f0ff'; sc.beginPath(); sc.moveTo(cx - 70, 250); sc.lineTo(cx, 120); sc.lineTo(cx + 70, 250); sc.fill(); label('8848.86 米', cx, H - 30); }
+  if (k === 2) { glow(cx, cy, 300, 'rgba(79,209,197,.35)'); ball(cx, cy, 230, '#7fd3ff', '#123c7a'); sc.fillStyle = 'rgba(80,170,90,.8)'; sc.beginPath(); sc.ellipse(cx - 50, cy - 40, 90, 60, .5, 0, 6.283); sc.fill(); sc.beginPath(); sc.ellipse(cx + 90, cy + 70, 60, 40, -.4, 0, 6.283); sc.fill(); }
+  if (k === 3) { ball(140, cy, 60, '#7fd3ff', '#123c7a'); ball(W - 120, cy, 17, '#fff', '#888'); sc.setLineDash([8, 10]); sc.strokeStyle = '#4fd1c5'; sc.beginPath(); sc.moveTo(210, cy); sc.lineTo(W - 150, cy); sc.stroke(); sc.setLineDash([]); label('38.4 万千米', cx, cy - 30); }
+  if (k === 4) { glow(cx, cy, 340, 'rgba(255,190,90,.45)'); ball(cx, cy, 240, '#fff2b0', '#ff9a3c'); ball(cx + 290, cy - 210, 4, '#7fd3ff', '#123c7a'); label('地球（同比例）', cx + 250, cy - 230); }
+  if (k === 5) { ball(cx, cy, 26, '#fff2b0', '#ff9a3c'); ring(250, 'rgba(79,209,197,.7)'); ring(250 * .387, 'rgba(255,255,255,.25)'); ring(250 * .723, 'rgba(255,255,255,.25)'); ring(250 * 1.524, 'rgba(255,255,255,.25)'); ball(cx + 250, cy, 7, '#7fd3ff', '#123c7a'); label('1 AU', cx + 250, cy - 20); }
+  if (k === 6) { ball(cx, cy, 8, '#fff2b0', '#ff9a3c'); [.39, .72, 1, 1.52, 5.2, 9.54, 19.2, 30.1].forEach((a, i) => ring(a * 10.5, i > 3 ? 'rgba(255,107,139,.6)' : 'rgba(255,255,255,.35)')); sc.fillStyle = 'rgba(200,190,255,.25)'; for (let i = 0; i < 600; i++) { const a = i * 2.399, r = 22 + (i % 7) * 1.2; sc.fillRect(cx + Math.cos(a) * r * 1.3, cy + Math.sin(a) * r * 1.3, 1, 1); } label('海王星轨道 ≈ 30 AU', cx, 70); }
+  if (k === 7) { for (let i = 0; i < 2600; i++) { const a = i * 2.399, r = 150 + ((i * 7919) % 160); sc.fillStyle = 'rgba(180,220,255,.35)'; sc.fillRect(cx + Math.cos(a) * r, cy + Math.sin(a) * r, 1.6, 1.6); } ball(cx, cy, 3, '#fff', '#fd5'); label('太阳系行星区小到看不见', cx, cy + 40); }
+  if (k === 8) { glow(160, cy, 60, 'rgba(255,230,160,.8)'); glow(W - 160, cy, 40, 'rgba(255,120,100,.9)'); sc.setLineDash([8, 10]); sc.strokeStyle = '#4fd1c5'; sc.beginPath(); sc.moveTo(220, cy); sc.lineTo(W - 200, cy); sc.stroke(); sc.setLineDash([]); label('太阳', 160, cy + 80); label('比邻星', W - 160, cy + 80); label('4.24 光年', cx, cy - 26); }
+  if (k === 9) { glow(cx, cy, 110, 'rgba(255,220,170,.8)'); for (let i = 0; i < 5000; i++) { const arm = i % 2, t = (i / 5000) * 9, r = 22 + t * 30; const a = t + arm * Math.PI + Math.sin(i * 12.9) * .35; sc.fillStyle = i % 3 ? 'rgba(170,200,255,.5)' : 'rgba(255,150,180,.5)'; sc.fillRect(cx + Math.cos(a) * r * 1.05, cy + Math.sin(a) * r * .72, 1.6, 1.6); } sc.fillStyle = '#4fd1c5'; sc.beginPath(); sc.arc(cx + 160, cy + 40, 6, 0, 6.283); sc.fill(); label('你在这里', cx + 200, cy + 80); }
+  if (k === 10) { const gal = (x, y, r, t) => { glow(x, y, r, 'rgba(220,210,255,.75)'); sc.fillStyle = '#eceaf7'; sc.font = '22px sans-serif'; sc.textAlign = 'center'; sc.fillText(t, x, y + r + 24); }; gal(300, 380, 60, '银河系'); gal(620, 260, 80, '仙女星系'); gal(560, 470, 26, '三角星系'); for (let i = 0; i < 40; i++) glow(100 + (i * 173) % 700, 90 + (i * 97) % 520, 8, 'rgba(255,255,255,.5)'); }
+  if (k === 11) { for (let i = 0; i < 9000; i++) { const a = Math.sin(i * 12.98) * 43758.5, b = Math.sin(i * 78.23) * 43758.5; const x = (a - Math.floor(a)), y = (b - Math.floor(b)); const f = Math.sin(x * 20) * Math.cos(y * 17) + Math.sin((x + y) * 9); if (f > .6 || i % 9 === 0) { sc.fillStyle = 'rgba(255,' + (140 + (i % 90)) + ',200,.45)'; sc.fillRect(x * W, y * H, 1.6, 1.6); } } ring(300, 'rgba(79,209,197,.6)', 3); label('宇宙大尺度结构：星系连成的“宇宙网”', cx, 50); }
+}
+sr.addEventListener('input', () => show(+sr.value));
+document.getElementById('sprev').addEventListener('click', () => show(Math.max(0, +sr.value - 1)));
+document.getElementById('snext').addEventListener('click', () => show(Math.min(S.length - 1, +sr.value + 1)));
+show(0);
+
+// 栏目卡片
+const C = [
+  ['solar.html', '太阳系', '八大行星的档案、可以点击的轨道模拟、你在火星上的体重和年龄、月球与小天体。'],
+  ['stars.html', '恒星', '恒星的颜色为什么不同？赫罗图、恒星的一生、白矮星、中子星和黑洞。'],
+  ['cosmos.html', '星系与宇宙', '银河系的结构、星系分类、大爆炸时间线、宇宙日历、暗物质与系外行星。'],
+  ['sky.html', '观星指南', '肉眼观星入门、四季星空、三垣二十八宿、流星雨日历和日月食原理。'],
+  ['explore.html', '探索史', '从甲骨文日食记录到詹姆斯·韦布望远镜，中外天文与航天的里程碑。'],
+  ['quiz.html', '小测验', '随机 10 道题，看看你读懂了多少。每题都附解析。'],
+  ['glossary.html', '名词表', '光年、天文单位、视星等、红移……80 多个常用术语，可搜索。']
+];
+document.getElementById('cards').innerHTML = C.map(c => '<a class="card" style="text-decoration:none;color:inherit;display:block" href="' + c[0] + '"><h3>' + c[1] + ' <span class="o3">→</span></h3><p class="dim">' + c[2] + '</p></a>').join('');
+
+// 天象预告
+const E = [
+  ['2026-12-14', '双子座流星雨极大', '年度最稳定的流星雨之一，理想条件下每小时可达 120～150 颗。下半夜最佳，北半球可见。'],
+  ['2026-12-22', '小熊座流星雨极大', '流量较小（每小时约 10 颗），适合冬至前后耐心守候。'],
+  ['2027-01-04', '象限仪座流星雨极大', '新年第一场大型流星雨，峰值短而集中，黎明前观测。'],
+  ['2027-02-06', '日环食', '环食带穿过南美洲和西非部分地区，我国不可见。'],
+  ['2027-02-11', '木星冲日', '木星整夜可见、最亮，小望远镜可看到四颗伽利略卫星。'],
+  ['2027-02-19', '火星冲日', '火星整夜可见，与木星一同出现在狮子座附近。'],
+  ['2027-04-22', '天琴座流星雨极大', '中国古代早有记载的流星雨，每小时约 18 颗。'],
+  ['2027-05-06', '宝瓶座η流星雨极大', '由哈雷彗星的碎屑形成，南半球更好，北半球黎明前可见。'],
+  ['2027-08-02', '日全食', '全食带穿过西班牙南部、北非、阿拉伯半岛，埃及卢克索附近全食约 6 分多钟，是本世纪最长的日全食之一。我国大部分地区不可见。'],
+  ['2027-08-12', '英仙座流星雨极大', '北半球夏季最受欢迎的流星雨，每小时约 100 颗，月落后观测。'],
+  ['2027-10-18', '土星冲日', '整夜可见，小望远镜即可看到光环。'],
+  ['2027-10-21', '猎户座流星雨极大', '同样来自哈雷彗星，每小时约 20 颗，速度很快。'],
+  ['2027-11-17', '狮子座流星雨极大', '历史上曾出现每小时数万颗的“流星暴”，平常年份约 15 颗。'],
+  ['2027-12-14', '双子座流星雨极大', '一年一度的压轴大戏。']
+];
+const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+const up = E.map(e => { const [y, mo, d] = e[0].split('-').map(Number); return [new Date(y, mo - 1, d), e[1], e[2]]; })
+  .filter(e => e[0] >= today).slice(0, 8);
+document.getElementById('evlist').innerHTML = up.map(e => {
+  const dd = Math.round((e[0] - today) / 864e5);
+  return '<div class="ev"><span class="d">' + e[0].getFullYear() + '.' + (e[0].getMonth() + 1) + '.' + e[0].getDate() + '</span><div><b>' + e[1] + '</b><br><span class="dim">' + e[2] + '</span></div><span class="cd">' + (dd === 0 ? '就是今天' : dd === 1 ? '明天' : dd + ' 天后') + '</span></div>';
+}).join('') || '<p class="dim">列表中的天象都已过去，欢迎到 GitHub 仓库补充新的预告。</p>';
+
+// 冷知识
+const F = [
+  '金星上的一“天”（自转一周 243 个地球日）比它的一“年”（公转 225 天）还长，而且它是倒着转的。',
+  '土星的平均密度比水还小，如果有一个足够大的浴缸，土星会浮起来。',
+  '截至 2025 年 3 月，土星已确认的卫星达到 274 颗，比其他行星的卫星加起来还多。',
+  '你看到的太阳是 8 分 20 秒前的太阳；你看到的北极星，是约 430 年前、明朝万历年间发出的光。',
+  '一茶匙中子星物质（约 5 毫升）重达数十亿吨，相当于把一座大山压进一颗方糖里。',
+  '月球每年以约 3.8 厘米的速度远离地球。',
+  '宇航员在太空中会“长高”几厘米，因为脊椎失去重力压迫后会伸展。',
+  '木星的大红斑是一场持续了至少 190 年的风暴，宽度比地球还大，但近几十年在缩小。',
+  '天王星的自转轴几乎“躺平”，倾斜约 98°，所以它的两极会轮流经历长达 42 年的白昼和黑夜。',
+  '日食时月亮恰好能遮住太阳，是因为太阳直径约是月亮的 400 倍，而距离也恰好约是 400 倍。',
+  '中国元代郭守敬编制的《授时历》测定一年为 365.2425 天，与今天通用的格里高利历完全相同，却早了 300 年。',
+  '敦煌星图约绘于公元 7 世纪，收录 1300 多颗星，是世界上现存最古老的星图之一。',
+  '地球上所有海滩的沙粒加起来，可能还没有可观测宇宙中的恒星多。',
+  '太阳核心产生的能量，要花上万年甚至十几万年才能“挤”到太阳表面，然后只用 8 分钟就到达地球。',
+  '2024 年 6 月 25 日，嫦娥六号带回 1935.3 克月球背面样品，这是人类首次从月球背面采样返回。',
+  '中国天眼 FAST 的反射面有 30 个足球场那么大，已发现超过 1000 颗新脉冲星。',
+  '海王星上的风速可达每小时 2000 千米，是太阳系中最快的风。',
+  '由于没有风和水，阿波罗宇航员在月球上留下的脚印可能会保存数百万年。'
+];
+let fi = Math.floor(Math.random() * F.length);
+const fe = document.getElementById('fact');
+const nextFact = () => { fi = (fi + 1 + Math.floor(Math.random() * (F.length - 1))) % F.length; fe.textContent = F[fi]; };
+fe.textContent = F[fi];
+document.getElementById('fbtn').addEventListener('click', nextFact);
+}
+</script>
+</body>
+</html>

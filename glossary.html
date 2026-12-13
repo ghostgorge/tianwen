@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>天文名词表 · 天问</title>
+<meta name="claude:search" content="天文名词表：80 多个常用天文术语的中文解释，可按关键词搜索、按分类筛选，包括距离单位、天体、观测、宇宙学与中国古代天文名词。深色星空风格，像一本可检索的小词典。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<main>
+<style>
+.gl{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));margin-top:22px}
+.gl .card h3{display:flex;justify-content:space-between;gap:10px;align-items:baseline;flex-wrap:wrap}
+.gl .card h3 small{font-family:system-ui,sans-serif;font-weight:400;font-size:13px;color:var(--dim)}
+#q{width:100%;max-width:520px}
+</style>
+<div class="wrap hero">
+  <h1>天文名词表</h1>
+  <p class="lead">读天文新闻时遇到不懂的词？在这里搜一搜。共 <b id="cnt"></b> 个词条。</p>
+  <input id="q" type="search" placeholder="搜索：如 红移、黑洞、AU、二十八宿" aria-label="搜索名词">
+  <div class="row" id="cats" style="margin-top:12px"></div>
+  <div class="gl" id="gl"></div>
+  <p class="dim" id="none" hidden style="margin-top:20px">没有找到相关词条。欢迎在 GitHub 仓库提 Issue 补充。</p>
+</div>
+<div class="wrap next"></div>
+</main>
+
+<script src="assets/site.js"></script>
+<script>
+{
+const G = [
+  // [词, 英文, 分类, 解释]
+  ['天文单位', 'AU', '距离与单位', '日地平均距离，1 AU = 149,597,870.7 千米，常用于太阳系内的距离。'],
+  ['光年', 'light-year', '距离与单位', '光在真空中一年走过的距离，约 9.46 万亿千米。是距离单位，不是时间单位。'],
+  ['秒差距', 'parsec, pc', '距离与单位', '产生 1 角秒视差时的距离，约 3.26 光年。专业天文学更常用它。'],
+  ['视差', 'parallax', '距离与单位', '从不同位置观察同一天体时，它相对远处背景的位置变化。恒星周年视差是测量近距离恒星最直接的方法。'],
+  ['视星等', 'apparent magnitude', '距离与单位', '从地球上看到的天体亮度。数值越小越亮，每差 5 等亮度差 100 倍。'],
+  ['绝对星等', 'absolute magnitude', '距离与单位', '把恒星放在 10 秒差距（32.6 光年）处时的视星等，反映真实发光本领。'],
+  ['光度', 'luminosity', '距离与单位', '天体每秒辐射出的总能量，常以太阳光度为单位。'],
+  ['太阳质量', 'solar mass', '距离与单位', '约 1.989×10³⁰ 千克，常用来衡量恒星、黑洞和星系的质量。'],
+  ['角秒', 'arcsecond', '距离与单位', '1 度的 1/3600。满月的视直径约 1800 角秒（0.5 度）。'],
+  ['行星', 'planet', '天体', '按 IAU 2006 定义：绕太阳运行、质量足以使自身成为近似球形、并已清空轨道附近区域的天体。'],
+  ['矮行星', 'dwarf planet', '天体', '满足行星前两个条件但未清空轨道的天体，如冥王星、谷神星、阋神星、妊神星、鸟神星。'],
+  ['卫星', 'satellite / moon', '天体', '绕行星或其他天体运行的天体。人造卫星则是人类发射的航天器。'],
+  ['小行星', 'asteroid', '天体', '绕太阳运行的岩石或金属质小天体，主要分布在火星与木星之间的小行星带。'],
+  ['准卫星', 'quasi-satellite', '天体', '与地球轨道共振、看起来像绕地球转但实际上绕太阳运行的小天体，如天问二号的目标 2016HO3。'],
+  ['彗星', 'comet', '天体', '由冰和尘埃组成的小天体，靠近太阳时形成彗发和彗尾。'],
+  ['流星', 'meteor', '天体', '流星体闯入地球大气时摩擦燃烧产生的光迹。'],
+  ['陨石', 'meteorite', '天体', '流星体未烧尽而落到地面的残骸，分为石陨石、铁陨石和石铁陨石。'],
+  ['火流星', 'fireball', '天体', '特别明亮的流星，亮度超过金星（视星等 -4 以上）。'],
+  ['柯伊伯带', 'Kuiper Belt', '天体', '海王星轨道外约 30～50 AU 的冰质小天体环带，冥王星位于其中。'],
+  ['奥尔特云', 'Oort Cloud', '天体', '理论上包围太阳系的巨大球壳状彗星库，可能延伸到 10 万 AU 外，尚未被直接观测到。'],
+  ['恒星', 'star', '恒星', '由自身引力束缚、核心进行核聚变而发光的炽热气体球。'],
+  ['主序星', 'main-sequence star', '恒星', '核心正在稳定地将氢聚变为氦的恒星，是恒星一生中最长的阶段。'],
+  ['红巨星', 'red giant', '恒星', '核心氢耗尽后外层膨胀、表面变冷变红的恒星。约 50 亿年后的太阳就会变成红巨星。'],
+  ['白矮星', 'white dwarf', '恒星', '中小质量恒星死亡后留下的致密核心，大小接近地球，质量上限约 1.4 倍太阳质量。'],
+  ['中子星', 'neutron star', '恒星', '大质量恒星超新星爆发后形成的极致密天体，直径约 20 千米，主要由中子构成。'],
+  ['脉冲星', 'pulsar', '恒星', '高速旋转并发出规则电磁脉冲的中子星，像宇宙中的灯塔。'],
+  ['黑洞', 'black hole', '恒星', '引力强到连光都无法逃脱的天体。分为恒星级、中等质量和超大质量黑洞。'],
+  ['事件视界', 'event horizon', '恒星', '黑洞的边界，一旦越过就无法返回。'],
+  ['超新星', 'supernova', '恒星', '恒星的剧烈爆炸。核心坍缩型来自大质量恒星；Ia 型来自白矮星吸积伴星物质后爆炸，可用作“标准烛光”。'],
+  ['新星', 'nova', '恒星', '白矮星表面吸积的氢突然发生核爆，亮度暴增，但恒星本身不会被摧毁。'],
+  ['行星状星云', 'planetary nebula', '恒星', '类太阳恒星晚年抛出的发光气体壳，与行星无关。'],
+  ['星云', 'nebula', '恒星', '星际空间中的气体和尘埃云，包括发射星云、反射星云和暗星云。'],
+  ['变星', 'variable star', '恒星', '亮度随时间变化的恒星，如造父变星、食双星。'],
+  ['造父变星', 'Cepheid', '恒星', '光变周期与光度有确定关系的脉动变星，是测量星系距离的“量天尺”。得名于仙王座 δ（中国古称造父一）。'],
+  ['双星', 'binary star', '恒星', '两颗互相绕转的恒星。'],
+  ['光谱型', 'spectral type', '恒星', '按温度和光谱特征对恒星分类：O、B、A、F、G、K、M。'],
+  ['赫罗图', 'H-R diagram', '恒星', '以温度为横轴、光度为纵轴的恒星分布图，是理解恒星演化的核心工具。'],
+  ['核聚变', 'nuclear fusion', '恒星', '轻原子核结合成较重原子核并释放能量的过程，恒星的能量来源。'],
+  ['钱德拉塞卡极限', 'Chandrasekhar limit', '恒星', '白矮星的最大质量，约 1.4 倍太阳质量。'],
+  ['星团', 'star cluster', '星系与宇宙', '由同一星云诞生、聚在一起的一群恒星，分为疏散星团和球状星团。'],
+  ['星系', 'galaxy', '星系与宇宙', '由恒星、气体、尘埃和暗物质组成的巨大引力束缚系统，如银河系、仙女星系。'],
+  ['银河系', 'Milky Way', '星系与宇宙', '太阳系所在的棒旋星系，直径约 10 万光年。'],
+  ['本星系群', 'Local Group', '星系与宇宙', '包括银河系、仙女星系、三角星系在内的约 80 多个星系组成的星系群。'],
+  ['星系团', 'galaxy cluster', '星系与宇宙', '由数百到上千个星系组成的引力束缚系统，如室女座星系团。'],
+  ['类星体', 'quasar', '星系与宇宙', '遥远星系中心正在大量吞噬物质的超大质量黑洞，是宇宙中最亮的天体之一。'],
+  ['大爆炸', 'Big Bang', '星系与宇宙', '宇宙从约 138 亿年前极热极密状态开始膨胀演化的理论。'],
+  ['宇宙微波背景', 'CMB', '星系与宇宙', '大爆炸约 38 万年后释放的辐射，如今温度约 2.725K，充满整个宇宙。'],
+  ['暴胀', 'inflation', '星系与宇宙', '理论认为宇宙诞生后极短时间内经历的指数级急剧膨胀。'],
+  ['红移', 'redshift', '星系与宇宙', '天体光谱向长波（红端）移动。远离我们的天体、宇宙膨胀和强引力都会造成红移。'],
+  ['哈勃定律', 'Hubble–Lemaître law', '星系与宇宙', '星系的退行速度与距离成正比，比例系数叫哈勃常数。'],
+  ['暗物质', 'dark matter', '星系与宇宙', '不发光但有引力的物质，约占宇宙总能量的 27%。'],
+  ['暗能量', 'dark energy', '星系与宇宙', '驱动宇宙加速膨胀的未知成分，约占宇宙总能量的 68%。'],
+  ['引力波', 'gravitational wave', '星系与宇宙', '时空的涟漪，由加速运动的大质量天体（如黑洞并合）产生，2015 年首次被直接探测到。'],
+  ['引力透镜', 'gravitational lensing', '星系与宇宙', '大质量天体弯曲背景光线，像透镜一样放大或扭曲后方天体的像。'],
+  ['系外行星', 'exoplanet', '星系与宇宙', '绕太阳以外恒星运行的行星，已确认超过 6000 颗。'],
+  ['宜居带', 'habitable zone', '星系与宇宙', '恒星周围行星表面可能存在液态水的距离范围。'],
+  ['黄道', 'ecliptic', '观测与天象', '一年中太阳在天球上的视运动路径，也是地球公转轨道面在天球上的投影。'],
+  ['天球', 'celestial sphere', '观测与天象', '以观测者为中心、假想的无限大球面，用来描述天体的方位。'],
+  ['赤经赤纬', 'RA / Dec', '观测与天象', '天球上的坐标系统，类似地球上的经度和纬度。'],
+  ['天顶', 'zenith', '观测与天象', '观测者头顶正上方的点。'],
+  ['星座', 'constellation', '观测与天象', '国际天文学联合会把全天划分为 88 个星座区域。'],
+  ['星群', 'asterism', '观测与天象', '容易辨认但不是正式星座的星星图案，如北斗七星、夏季大三角。'],
+  ['冲日', 'opposition', '观测与天象', '外行星与太阳分别位于地球两侧，行星整夜可见、最亮，是观测好时机。'],
+  ['大距', 'greatest elongation', '观测与天象', '水星或金星与太阳的角距离达到最大，是观测内行星的最佳时机。'],
+  ['合', 'conjunction', '观测与天象', '两个天体在天空中看起来靠得很近。行星合日时被太阳光淹没而看不见。'],
+  ['逆行', 'retrograde motion', '观测与天象', '行星在背景恒星中看起来向西倒退的现象，由地球与行星的相对运动造成。'],
+  ['掩星', 'occultation', '观测与天象', '一个天体从另一个天体前方经过并将其遮住，如月掩星。'],
+  ['凌日', 'transit', '观测与天象', '内行星从太阳表面前方经过，如金星凌日、水星凌日。'],
+  ['辐射点', 'radiant', '观测与天象', '流星雨中所有流星看起来发出的那一点，流星雨以辐射点所在星座命名。'],
+  ['ZHR', 'zenithal hourly rate', '观测与天象', '天顶每小时出现率：理想条件下每小时能看到的流星数。'],
+  ['岁差', 'precession', '观测与天象', '地球自转轴像陀螺一样缓慢摆动，约 2.6 万年一周，导致北极星会更替。'],
+  ['极光', 'aurora', '观测与天象', '太阳风带电粒子沿地磁场进入高层大气，与氧、氮原子碰撞发光。'],
+  ['光污染', 'light pollution', '观测与天象', '过度或不当的人工照明使夜空变亮，影响天文观测和生态环境。'],
+  ['口径', 'aperture', '观测与天象', '望远镜主镜或物镜的直径，决定集光能力和分辨率，是望远镜最重要的参数。'],
+  ['射电望远镜', 'radio telescope', '观测与天象', '接收天体射电波的望远镜，如中国天眼 FAST。'],
+  ['拉格朗日点', 'Lagrange point', '观测与天象', '两个大天体引力平衡的五个特殊位置。韦布望远镜位于日地 L2 点，鹊桥中继星位于地月 L2 点附近。'],
+  ['三垣', 'Three Enclosures', '中国古代天文', '紫微垣、太微垣、天市垣，是中国古代划分北天星空的三大区域。'],
+  ['二十八宿', 'Twenty-eight Mansions', '中国古代天文', '沿黄道、赤道附近分布的 28 组星官，分属东方青龙、北方玄武、西方白虎、南方朱雀四象。'],
+  ['星官', 'asterism (Chinese)', '中国古代天文', '中国古代的星座单位，《步天歌》记载 283 个星官、1464 颗星。'],
+  ['客星', 'guest star', '中国古代天文', '中国古代对新星、超新星或彗星等临时出现天体的称呼。'],
+  ['浑天说', 'Huntian theory', '中国古代天文', '张衡等人主张天如蛋壳、地如蛋黄，天体随天球运转的宇宙模型。'],
+  ['浑仪', 'armillary sphere', '中国古代天文', '由多个同心圆环组成、用来测量天体位置的古代仪器。'],
+  ['圭表', 'gnomon', '中国古代天文', '通过测量正午日影长度来确定节气和回归年长度的仪器。'],
+  ['二十四节气', 'Solar Terms', '中国古代天文', '根据太阳在黄道上的位置划分的 24 个时段，2016 年列入联合国非遗名录。'],
+  ['朔望月', 'synodic month', '中国古代天文', '月相变化一个周期的时间，约 29.53 天，是农历月的基础。'],
+  ['闰月', 'leap month', '中国古代天文', '农历为使月份与季节保持一致，大约每 19 年加入 7 个闰月。']
+];
+const cats = ['全部', ...new Set(G.map(g => g[2]))];
+let cat = '全部';
+const esc = s => s.replace(/[&<>"']/g, c => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const cb = document.getElementById('cats'), q = document.getElementById('q');
+cb.innerHTML = cats.map(c => '<button data-c="' + c + '">' + c + '</button>').join('');
+document.getElementById('cnt').textContent = G.length;
+function render() {
+  const s = q.value.trim().toLowerCase();
+  const r = G.filter(g => (cat === '全部' || g[2] === cat) && (!s || (g[0] + g[1] + g[3]).toLowerCase().includes(s)));
+  document.getElementById('gl').innerHTML = r.map(g => '<div class="card"><h3>' + g[0] + ' <small>' + esc(g[1]) + '</small></h3><span class="tag">' + g[2] + '</span><p class="dim" style="margin-top:6px">' + g[3] + '</p></div>').join('');
+  document.getElementById('none').hidden = r.length > 0;
+  cb.querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.c === cat));
+}
+cb.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { cat = b.dataset.c; render(); } });
+q.addEventListener('input', render);
+render();
+}
+</script>
+</body>
+</html>

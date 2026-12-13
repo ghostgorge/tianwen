@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>观星指南 · 天问</title>
+<meta name="claude:search" content="观星指南页：可切换春夏秋冬的四季星空示意图，肉眼观星入门步骤，北极星找法，三垣二十八宿，流星雨日历，日食月食原理，行星识别，观星装备与手机拍月亮技巧，光污染与暗夜保护。深色星空风格。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<main>
+<style>
+.ss{display:grid;gap:24px;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);align-items:start}
+#chart{aspect-ratio:1}
+@media(max-width:860px){.ss{grid-template-columns:1fr}}
+</style>
+<div class="wrap hero">
+  <h1>观星指南：今晚就能开始</h1>
+  <p class="lead">观星不需要昂贵的设备，一双眼睛、一个晴朗的夜晚、远离路灯的地方就够了。先从四季最亮的几颗星和标志性的星群认起，你会发现星空并不难懂。</p>
+  <div class="ss">
+    <div>
+      <div class="row" role="tablist" id="sbtn"></div>
+      <canvas id="chart" class="fig" width="1000" height="1000" style="margin-top:12px" aria-label="四季星空示意图"></canvas>
+      <p class="dim" style="font-size:14px;margin-top:8px">示意图，以北半球中纬度（如北京、西安）晚上 9 点左右面向南方为准，星点大小代表亮度。</p>
+    </div>
+    <div class="card" id="sinfo" aria-live="polite"></div>
+  </div>
+  <div class="toc" style="margin-top:28px"><a href="#start">入门五步</a><a href="#north">找北极星</a><a href="#cn">三垣二十八宿</a><a href="#meteor">流星雨日历</a><a href="#eclipse">日食与月食</a><a href="#planets">认出行星</a><a href="#gear">装备与拍摄</a><a href="#dark">保护夜空</a></div>
+</div>
+
+<section id="start"><div class="wrap">
+  <h2>肉眼观星入门五步</h2>
+  <div class="grid">
+    <div class="card"><h3>1. 挑日子</h3><p>选晴朗、少云、空气通透的夜晚。新月前后（农历月初、月末）没有月光干扰，最适合看暗弱的星星和银河；想看月亮的环形山，就挑上弦月前后。</p></div>
+    <div class="card"><h3>2. 找地方</h3><p>远离城市灯光，往郊区、山区走几十千米，星星数量可能从几十颗变成几千颗。视野开阔、能看到低处地平线最好。</p></div>
+    <div class="card"><h3>3. 让眼睛适应黑暗</h3><p>人眼完全暗适应需要 20～30 分钟。期间别看手机，或者把屏幕调成红光模式——红光对暗适应影响最小。</p></div>
+    <div class="card"><h3>4. 用星图 App 对照</h3><p>手机星图软件（如 Stellarium、Star Walk、SkySafari 等）对着天空就能显示星名。先认最亮的星，再用它们作为“路标”找其他星座。</p></div>
+    <div class="card"><h3>5. 学会“侧视”</h3><p>看暗弱目标时，把视线稍微偏到一边。视网膜边缘的视杆细胞对弱光更敏感，模糊的星团、星云反而能“浮现”出来。</p></div>
+    <div class="card"><h3>保暖和安全</h3><p>夜间气温比你想象的低，带好外套、保温水、驱蚊液，最好结伴出行，提前告诉家人去向。</p></div>
+  </div>
+</div></section>
+
+<section id="north"><div class="wrap">
+  <div class="two">
+    <div>
+      <h2>怎样找到北极星</h2>
+      <p>先找<strong>北斗七星</strong>：北方天空七颗亮星组成的“勺子”，中国古称天枢、天璇、天玑、天权、玉衡、开阳、摇光。把勺口的天璇和天枢连成一线，向勺口方向延长约 5 倍，就会遇到一颗不太亮但孤零零的星——<strong>北极星</strong>（勾陈一）。</p>
+      <p>北极星的高度角约等于你所在地的纬度：在哈尔滨它离地平线约 45°，在广州只有约 23°。它几乎不动，整个星空都绕着它旋转，所以自古就是辨别方向的“天然指南针”。</p>
+      <p>北斗的勺柄还是一只“天上的时钟”：《鹖冠子》有“斗柄东指，天下皆春；斗柄南指，天下皆夏；斗柄西指，天下皆秋；斗柄北指，天下皆冬”。</p>
+      <div class="fact"><b>北极星会换人：</b>地轴像陀螺一样缓慢摆动（岁差），周期约 2.6 万年。约 4700 年前古埃及人的北极星是右枢（天龙座 α），约 1.2 万年后将是织女星。</div>
+    </div>
+    <svg viewBox="0 0 500 420" role="img" aria-label="用北斗七星找北极星示意图" style="width:100%;background:#0a0720;border:1px solid var(--line);border-radius:14px">
+      <g fill="#fff">
+        <circle cx="300" cy="300" r="6"/><circle cx="300" cy="360" r="6"/><circle cx="210" cy="365" r="5"/><circle cx="195" cy="310" r="4.5"/><circle cx="130" cy="295" r="5.5"/><circle cx="85" cy="270" r="5.5"/><circle cx="40" cy="285" r="5.5"/>
+      </g>
+      <polyline points="300,300 300,360 210,365 195,310 130,295 85,270 40,285" fill="none" stroke="#4fd1c5" stroke-opacity=".6" stroke-width="2"/>
+      <line x1="195" y1="310" x2="300" y2="300" stroke="#4fd1c5" stroke-opacity=".6" stroke-width="2"/>
+      <line x1="300" y1="360" x2="300" y2="70" stroke="#ff6b8b" stroke-width="2" stroke-dasharray="7 7"/>
+      <circle cx="300" cy="60" r="7" fill="#fff"/><circle cx="300" cy="60" r="16" fill="none" stroke="#ff6b8b" stroke-width="2"/>
+      <g fill="#eceaf7" font-size="17" font-family="Noto Sans SC,sans-serif">
+        <text x="318" y="306">天枢</text><text x="318" y="366">天璇</text><text x="200" y="392">天玑</text><text x="160" y="334">天权</text><text x="110" y="322">玉衡</text><text x="60" y="255">开阳</text><text x="12" y="315">摇光</text>
+        <text x="324" y="65" fill="#ff6b8b" font-weight="700">北极星</text><text x="312" y="190" fill="#b3aed3">约 5 倍距离</text>
+      </g>
+    </svg>
+  </div>
+</div></section>
+
+<style>.sx{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}.sx .card b{font-size:22px;font-family:"Noto Serif SC",serif}.sx .card p{margin:6px 0 0;letter-spacing:.15em;font-size:19px;color:#fff}</style>
+<section id="cn"><div class="wrap">
+  <h2>中国古代星官：三垣二十八宿</h2>
+  <p>中国古人把星空划分为 283 个“星官”，体系的骨架是<strong>三垣</strong>与<strong>二十八宿</strong>。三垣围绕北天极：<strong>紫微垣</strong>是“天帝的宫殿”，<strong>太微垣</strong>是“朝廷”，<strong>天市垣</strong>是“集市”。二十八宿沿着月亮运行的路径（大致在黄道、赤道附近）排列，月亮约每晚“住”一宿，因此称“宿”。它们又按方位分成四象：</p>
+  <div class="sx">
+    <div class="card" style="border-color:#3fb98a"><b style="color:#5fe0a8">东方青龙</b><p>角 亢 氐 房 心 尾 箕</p></div>
+    <div class="card" style="border-color:#5a6fd8"><b style="color:#8fa2ff">北方玄武</b><p>斗 牛 女 虚 危 室 壁</p></div>
+    <div class="card" style="border-color:#c9c9d9"><b style="color:#fff">西方白虎</b><p>奎 娄 胃 昴 毕 觜 参</p></div>
+    <div class="card" style="border-color:#ff6b8b"><b class="ha">南方朱雀</b><p>井 鬼 柳 星 张 翼 轸</p></div>
+  </div>
+  <p style="margin-top:18px">很多成语、诗句都来自星空：“参商不相见”说的是参宿（冬季猎户座）与心宿（夏季天蝎座）此升彼落、永不同时出现；“斗转星移”写的是北斗的旋转；“牛郎织女”则是银河两岸的河鼓二和织女一。1978 年湖北曾侯乙墓出土的漆箱盖上，就完整写着二十八宿的名称，距今约 2400 年。</p>
+</div></section>
+
+<section id="meteor"><div class="wrap">
+  <h2>主要流星雨日历</h2>
+  <p class="dim">ZHR 指理想条件下（辐射点在天顶、极限星等 6.5）每小时可看到的流星数，实际能看到的通常少一些。流星雨大多在下半夜到黎明前最多，因为那时我们正位于地球“迎着”公转方向的一侧。</p>
+  <div class="scroll"><table class="stack"><thead><tr><th>流星雨</th><th>极大日期（约）</th><th>ZHR</th><th>母天体</th><th>特点</th></tr></thead><tbody>
+    <tr><td>象限仪座</td><td>1 月 3–4 日</td><td>约 110</td><td>小行星 2003 EH1</td><td>峰值只有几小时，天冷但很壮观</td></tr>
+    <tr><td>天琴座</td><td>4 月 22 日</td><td>约 18</td><td>C/1861 G1 彗星</td><td>有记录的最古老流星雨之一，《左传》载公元前 687 年“星陨如雨”</td></tr>
+    <tr><td>宝瓶座 η</td><td>5 月 6 日</td><td>约 50</td><td>哈雷彗星</td><td>南半球更好，北半球黎明前</td></tr>
+    <tr><td>英仙座</td><td>8 月 12–13 日</td><td>约 100</td><td>斯威夫特-塔特尔彗星</td><td>夏夜最佳，火流星多</td></tr>
+    <tr><td>猎户座</td><td>10 月 21 日</td><td>约 20</td><td>哈雷彗星</td><td>速度快，约 66 千米/秒</td></tr>
+    <tr><td>狮子座</td><td>11 月 17 日</td><td>约 15</td><td>坦普尔-塔特尔彗星</td><td>约 33 年一次可能爆发“流星暴”</td></tr>
+    <tr><td>双子座</td><td>12 月 13–14 日</td><td>约 150</td><td>小行星 3200 法厄同</td><td>年度最强、最稳定，前半夜即可看</td></tr>
+  </tbody></table></div>
+  <div class="fact"><b>看流星雨不需要望远镜！</b>躺在躺椅或防潮垫上，视野越大越好，不必死盯辐射点——流星会出现在全天各处，离辐射点约 40° 的地方流星往往更长。</div>
+</div></section>
+
+<section id="eclipse"><div class="wrap">
+  <h2>日食与月食是怎么发生的</h2>
+  <div class="two">
+    <div>
+      <svg viewBox="0 0 600 220" role="img" aria-label="日食示意图" style="width:100%;background:#0a0720;border:1px solid var(--line);border-radius:14px">
+        <circle cx="60" cy="110" r="50" fill="#ffc24a"/><circle cx="330" cy="110" r="10" fill="#cfcfcf"/><circle cx="520" cy="110" r="40" fill="#3f8fd8"/>
+        <polygon points="330,100 330,120 486,112 486,108" fill="#000" opacity=".9"/><polygon points="60,60 330,100 486,92 486,128 330,120 60,160" fill="#ffd27a" opacity=".08"/>
+        <g fill="#eceaf7" font-size="16" font-family="Noto Sans SC,sans-serif"><text x="30" y="190">太阳</text><text x="312" y="150">月球</text><text x="496" y="180">地球</text><text x="380" y="80" fill="#ff6b8b">本影落在地球上</text></g>
+      </svg>
+      <h3 style="margin-top:16px">日食：太阳 → 月球 → 地球</h3>
+      <p>只能发生在<strong>新月（初一）</strong>。月球的影子落到地球上：在本影里看到<strong>日全食</strong>，半影里看到<strong>日偏食</strong>；如果月球离地球较远、视直径比太阳小，就会看到一圈“金环”——<strong>日环食</strong>。全食带通常只有一两百千米宽，所以对某个地点来说，日全食平均几百年才遇到一次。</p>
+    </div>
+    <div>
+      <svg viewBox="0 0 600 220" role="img" aria-label="月食示意图" style="width:100%;background:#0a0720;border:1px solid var(--line);border-radius:14px">
+        <circle cx="60" cy="110" r="50" fill="#ffc24a"/><circle cx="300" cy="110" r="40" fill="#3f8fd8"/>
+        <polygon points="300,70 540,95 540,125 300,150" fill="#000" opacity=".85"/><circle cx="520" cy="110" r="12" fill="#b0462e"/>
+        <g fill="#eceaf7" font-size="16" font-family="Noto Sans SC,sans-serif"><text x="30" y="190">太阳</text><text x="282" y="190">地球</text><text x="490" y="160">月球</text><text x="380" y="60" fill="#ff6b8b">地球的影子</text></g>
+      </svg>
+      <h3 style="margin-top:16px">月食：太阳 → 地球 → 月球</h3>
+      <p>只能发生在<strong>满月（十五前后）</strong>，月球走进地球的影子。只要月亮在地平线以上，半个地球的人都能同时看到。全食时月亮并不会消失，而是呈现古铜色的“血月”——地球大气把阳光中的红光折射进了影子里，相当于全世界的日出日落同时投在月面上。</p>
+      <div class="fact"><b>为什么不是每月都有？</b>月球轨道与地球轨道有约 5° 的夹角，大多数初一、十五月亮都从太阳或地影的上方、下方“擦过去”。</div>
+    </div>
+  </div>
+</div></section>
+
+<section id="planets"><div class="wrap">
+  <h2>怎样认出夜空中的行星</h2>
+  <div class="two">
+    <div>
+      <p><strong>不闪烁</strong>：恒星是点光源，光线经过湍动的大气会“眨眼”；行星有微小的圆面，光芒更稳定。</p>
+      <p><strong>在黄道附近</strong>：行星总在太阳、月亮走过的那条带状区域里出现，大致沿着黄道十二星座排成一线。</p>
+      <p><strong>会“走动”</strong>：连续几周观察，行星会相对背景恒星移动，“行星”这个名字就来自“游走的星”。外行星有时还会出现<strong>逆行</strong>——那是地球“超车”时产生的视觉效果。</p>
+    </div>
+    <div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(150px,1fr))">
+      <div class="card"><h3 style="color:#e8c27a">金星</h3><p class="dim">最亮，只在黄昏西方或黎明东方，不会整夜出现。</p></div>
+      <div class="card"><h3 style="color:#d9b38c">木星</h3><p class="dim">很亮的银白色，双筒望远镜可见 4 颗卫星。</p></div>
+      <div class="card"><h3 style="color:#d8643c">火星</h3><p class="dim">明显的橙红色，冲日前后最亮。</p></div>
+      <div class="card"><h3 style="color:#e8d29a">土星</h3><p class="dim">淡黄色，小望远镜就能看到光环。</p></div>
+      <div class="card"><h3 style="color:#b9b2a8">水星</h3><p class="dim">贴近地平线，日落后或日出前短暂可见，最难找。</p></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="gear"><div class="wrap">
+  <h2>装备与拍摄</h2>
+  <div class="grid">
+    <div class="card"><h3>第一件装备：双筒望远镜</h3><p>比天文望远镜更推荐给新手。7×50 或 10×50 规格（放大 7 或 10 倍，物镜 50 毫米）最常用，视野大、好上手，能看到月面环形山、木星卫星、昴星团、仙女星系。</p></div>
+    <div class="card"><h3>天文望远镜怎么选</h3><p>“口径”比“倍数”重要得多，口径决定集光能力和分辨率。广告上写“放大 675 倍”的往往是噱头。新手可从 80～130 毫米口径的折射镜或牛反镜、带稳定支架的产品起步。</p></div>
+    <div class="card"><h3>手机拍月亮</h3><p>把手机贴在望远镜目镜后（或用专用夹具），关闭自动曝光，手动调低曝光和 ISO，点按月亮对焦。满月太亮缺少立体感，上弦或下弦时晨昏线附近的环形山最好看。</p></div>
+    <div class="card"><h3>拍星空与星轨</h3><p>需要三脚架。用手机“夜景/专业”模式或相机广角镜头，光圈开到最大，曝光 10～20 秒、ISO 1600～3200 可以拍到银河；多张连拍叠加就是星轨。</p></div>
+  </div>
+</div></section>
+
+<section id="dark"><div class="wrap">
+  <h2>保护夜空：光污染正在“偷走”星星</h2>
+  <p>据研究估计，全球超过 80% 的人生活在光污染的天空下，许多城市孩子从没见过银河。过度照明不仅浪费能源，还干扰候鸟迁徙、昆虫和人类自身的生物钟。</p>
+  <div class="grid">
+    <div class="card"><h3>暗夜保护地</h3><p>国际暗夜协会认证了一批星空保护地。中国西藏阿里、青海冷湖、新疆、内蒙古等地都有知名暗夜观星点，冷湖赛什腾山还建起了多台大型天文望远镜。</p></div>
+    <div class="card"><h3>你可以做的</h3><p>户外灯朝下照，用暖色、低亮度灯具，不需要时关掉；支持本地的暗夜保护行动；带孩子去一次真正黑暗的地方看看银河。</p></div>
+    <div class="card"><h3>波特尔暗空分级</h3><p>从 1 级（极佳暗夜，银河能投下影子）到 9 级（市中心，只能看到少数亮星）。大多数城市在 7～9 级。</p></div>
+  </div>
+</div></section>
+<div class="wrap next"></div>
+</main>
+
+<script src="assets/site.js"></script>
+<script>
+{
+// 四季星空：[x, y, 星等, 名称]，线条为星点索引对
+const SEASON = [
+  {n: '春', t: '春季星空', s: [[560,240,-.05,'大角'],[650,600,1.0,'角宿一'],[290,430,2.1,'五帝座一'],[150,520,1.4,'轩辕十四'],[175,450,2.6,''],[215,395,2.0,''],[195,345,3.4,''],[150,330,3.0,''],[290,520,2.6,''],[640,40,1.8,''],[720,80,1.8,''],[800,60,2.2,''],[860,120,1.8,''],[920,90,2.4,''],[980,60,2.4,''],[990,140,1.8,'']],
+   l: [[0,1],[1,2],[2,0],[3,4],[4,5],[5,6],[6,7],[3,8],[8,2],[5,8],[9,10],[10,11],[11,12],[12,13],[13,14],[12,15],[15,14]], arc: [[9,0],[0,1]],
+   x: '<h3>春季：顺着北斗的“勺柄”</h3><p>把北斗勺柄的弧线向南延长，先遇到橙色的<strong>大角星</strong>（牧夫座），再继续延伸到蓝白色的<strong>角宿一</strong>（室女座），这就是著名的“春季大弧线”。</p><p>大角、角宿一和狮子座尾巴上的<strong>五帝座一</strong>组成<strong class="o3">春季大三角</strong>。狮子座的头部像一把反写的问号，底部是亮星<strong>轩辕十四</strong>。</p><p class="dim">角宿是二十八宿之首，“角”就是青龙的角。</p>'},
+  {n: '夏', t: '夏季星空', s: [[420,140,.03,'织女'],[700,210,1.25,'天津四'],[560,470,.76,'牛郎'],[230,760,1.0,'心宿二'],[260,690,2.6,''],[290,660,2.3,''],[200,820,2.8,''],[185,880,3.0,''],[230,940,2.4,''],[290,955,1.6,''],[690,140,3.0,''],[720,300,2.5,''],[640,240,2.2,''],[760,250,2.6,''],[540,450,3.7,''],[580,490,2.7,''],[560,800,2.0,'人马座'],[620,830,2.6,''],[600,900,2.7,'']],
+   l: [[0,1],[1,2],[2,0],[3,4],[4,5],[3,6],[6,7],[7,8],[8,9],[1,10],[1,12],[12,11],[12,13],[14,2],[2,15],[16,17],[17,18],[18,16]], mw: 1,
+   x: '<h3>夏季：银河两岸的三颗亮星</h3><p>头顶附近最亮的三颗星组成<strong class="o3">夏季大三角</strong>：天琴座的<strong>织女星</strong>、天鹰座的<strong>牛郎星</strong>（河鼓二），以及天鹅座尾部的<strong>天津四</strong>。银河从中间穿过，“牛郎织女隔河相望”的故事正源于此。</p><p>南方低空有红色的<strong>心宿二</strong>，它是天蝎座的心脏，弯弯的蝎尾一直延伸到地平线附近。旁边像茶壶一样的人马座方向，就是银河系中心所在。</p><p class="dim">夏季也是一年中看银河的最佳季节。</p>'},
+  {n: '秋', t: '秋季星空', s: [[380,300,2.5,''],[600,300,2.4,'飞马座'],[600,520,2.8,''],[380,520,2.1,'壁宿二'],[260,470,2.1,''],[160,430,2.1,''],[180,360,4.4,'仙女星系'],[600,880,1.16,'北落师门'],[150,90,2.2,''],[230,60,2.3,''],[300,110,2.7,'仙后座'],[370,70,2.7,''],[440,100,3.4,'']],
+   l: [[0,1],[1,2],[2,3],[3,0],[3,4],[4,5],[8,9],[9,10],[10,11],[11,12]], gal: 6,
+   x: '<h3>秋季：天上的“大方框”</h3><p>秋夜星空偏暗，最显眼的是由四颗二等星组成的<strong class="o3">秋季四边形</strong>（飞马座大四边形），中国古代的室宿和壁宿。</p><p>从四边形左上角的壁宿二向东北延伸，就是仙女座的星链。在暗夜里，你能在旁边看到一团椭圆形的光斑——那是 250 万光年外的<strong>仙女星系</strong>，肉眼可见的最远天体之一。</p><p>北方天空有“W”形的仙后座；南方低空孤零零的亮星是<strong>北落师门</strong>，素有“秋季唯一亮星”之称。</p>'},
+  {n: '冬', t: '冬季星空', s: [[430,330,.45,'参宿四'],[580,350,1.6,''],[480,470,1.7,''],[510,460,1.7,''],[540,450,2.2,''],[460,620,2.1,''],[610,610,.13,'参宿七'],[260,780,-1.46,'天狼'],[160,400,.34,'南河三'],[720,240,.86,'毕宿五'],[830,120,1.6,'昴星团'],[380,120,1.15,'北河三'],[330,90,1.6,'北河二'],[620,60,.08,'五车二']],
+   l: [[0,1],[0,2],[1,4],[2,3],[3,4],[2,5],[4,6],[0,7],[7,8],[8,0],[11,12]], belt: 1,
+   x: '<h3>冬季：亮星最多的季节</h3><p>冬夜是一年中亮星最多的时候。先找<strong>猎户座</strong>：四颗亮星围成长方形，中间三颗等距排列的“腰带”就是中国的参宿“三星”，“三星高照”说的正是它们。</p><p>腰带向左下延长，指向全天最亮的恒星<strong>天狼星</strong>；向右上延长，指向金牛座红色的<strong>毕宿五</strong>和<strong>昴星团</strong>。参宿四、天狼、南河三组成<strong class="o3">冬季大三角</strong>。</p><p class="dim">猎户座腰带下方那团朦胧的光，是 1300 多光年外的猎户座大星云 M42，一个恒星诞生的摇篮。</p>'}
+];
+const cv = document.getElementById('chart'), g = cv.getContext('2d');
+const bg = Array.from({length: 600}, () => [Math.random() * 1000, Math.random() * 1000, Math.random()]);
+function chart(k) {
+  const S = SEASON[k];
+  g.clearRect(0, 0, 1000, 1000); g.fillStyle = '#0a0720'; g.fillRect(0, 0, 1000, 1000);
+  if (S.mw) { g.save(); g.translate(500, 500); g.rotate(.35); const gr = g.createLinearGradient(-200, 0, 200, 0); gr.addColorStop(0, 'rgba(180,170,255,0)'); gr.addColorStop(.5, 'rgba(200,190,255,.16)'); gr.addColorStop(1, 'rgba(180,170,255,0)'); g.fillStyle = gr; g.fillRect(-200, -800, 400, 1600); g.restore(); g.fillStyle = '#b3aed3'; g.font = '24px "Noto Sans SC",sans-serif'; g.fillText('银河', 470, 330); }
+  for (const b of bg) { g.fillStyle = 'rgba(255,255,255,' + (b[2] * .5) + ')'; g.fillRect(b[0], b[1], 1.5, 1.5); }
+  g.strokeStyle = 'rgba(79,209,197,.5)'; g.lineWidth = 2;
+  for (const [a, b] of S.l) { g.beginPath(); g.moveTo(S.s[a][0], S.s[a][1]); g.lineTo(S.s[b][0], S.s[b][1]); g.stroke(); }
+  if (S.arc) { g.strokeStyle = 'rgba(255,107,139,.7)'; g.setLineDash([8, 8]); g.beginPath(); g.moveTo(S.s[9][0], S.s[9][1]); g.quadraticCurveTo(575, 120, 560, 240); g.quadraticCurveTo(560, 420, 650, 600); g.stroke(); g.setLineDash([]); g.fillStyle = '#ff6b8b'; g.font = '24px "Noto Sans SC",sans-serif'; g.fillText('春季大弧线', 600, 420); g.fillStyle = '#b3aed3'; g.fillText('北斗七星', 780, 180); }
+  if (S.belt) { g.strokeStyle = 'rgba(255,107,139,.7)'; g.setLineDash([8, 8]); g.beginPath(); g.moveTo(260, 780); g.lineTo(830, 120); g.stroke(); g.setLineDash([]); }
+  if (S.gal) { const p = S.s[S.gal]; const gr = g.createRadialGradient(p[0], p[1], 0, p[0], p[1], 40); gr.addColorStop(0, 'rgba(230,220,255,.7)'); gr.addColorStop(1, 'rgba(0,0,0,0)'); g.fillStyle = gr; g.beginPath(); g.ellipse(p[0], p[1], 44, 16, -.6, 0, 6.283); g.fill(); }
+  for (const [x, y, m, n] of S.s) {
+    const r = Math.max(2.5, 9 - m * 2.2);
+    const gr = g.createRadialGradient(x, y, 0, x, y, r * 2.6); gr.addColorStop(0, '#fff'); gr.addColorStop(.3, 'rgba(255,255,255,.6)'); gr.addColorStop(1, 'rgba(255,255,255,0)');
+    g.fillStyle = gr; g.beginPath(); g.arc(x, y, r * 2.6, 0, 6.283); g.fill();
+    if (n) { g.fillStyle = '#eceaf7'; g.font = '600 26px "Noto Sans SC",sans-serif'; g.textAlign = x > 850 ? 'right' : 'left'; g.fillText(n, x + (x > 850 ? -18 : 18), y + 8); g.textAlign = 'left'; }
+  }
+  g.fillStyle = '#b3aed3'; g.font = '24px "Noto Sans SC",sans-serif'; g.textAlign = 'center'; g.fillText('— 南方地平线 —', 500, 990); g.textAlign = 'left';
+  document.getElementById('sinfo').innerHTML = S.x;
+  sb.querySelectorAll('button').forEach((b, i) => { b.classList.toggle('on', i === k); b.setAttribute('aria-selected', i === k); });
+}
+const sb = document.getElementById('sbtn');
+sb.innerHTML = SEASON.map((s, i) => '<button role="tab" data-i="' + i + '">' + s.t + '</button>').join('');
+sb.addEventListener('click', e => { const b = e.target.closest('button'); if (b) chart(+b.dataset.i); });
+const mo = new Date().getMonth() + 1;
+chart(mo >= 3 && mo <= 5 ? 0 : mo >= 6 && mo <= 8 ? 1 : mo >= 9 && mo <= 11 ? 2 : 3);
+}
+</script>
+</body>
+</html>

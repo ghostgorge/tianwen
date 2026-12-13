@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>恒星 · 天问</title>
+<meta name="claude:search" content="恒星科普页：交互式赫罗图、光谱型与颜色、两条恒星演化路线切换、白矮星中子星黑洞、星等与距离、著名亮星数据表、星团与双星。深色星空风格。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<main>
+<style>
+.hr{display:grid;gap:24px;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);align-items:start}
+#hr{aspect-ratio:1.15}
+@media(max-width:860px){.hr{grid-template-columns:1fr}}
+</style>
+<div class="wrap hero">
+  <h1>恒星：宇宙的熔炉</h1>
+  <p class="lead">恒星是靠自身引力聚在一起、核心进行核聚变而发光的巨大气体球。宇宙中比氢和氦更重的元素——你骨骼里的钙、血液里的铁——大多是在恒星内部或它们死亡时的爆炸中锻造出来的。</p>
+  <div class="hr">
+    <canvas id="hr" class="fig" width="1000" height="870" aria-label="赫罗图，可点击恒星"></canvas>
+    <div class="card" id="sinfo" aria-live="polite">
+      <h3>赫罗图：恒星的“人口普查表”</h3>
+      <p>横轴是表面温度（左边热、右边冷），纵轴是光度（上面亮、下面暗）。1910 年前后，赫茨普龙和罗素各自发现：恒星并不是随机散布的，而是集中在几个区域。</p>
+      <p>约 90% 的恒星位于从左上到右下的<strong class="o3">主序带</strong>上，它们正在核心燃烧氢；右上是膨胀的<strong class="ha">巨星和超巨星</strong>；左下是暗淡致密的<strong>白矮星</strong>。</p>
+      <p class="dim">点击图中带名字的恒星，查看它的故事。</p>
+    </div>
+  </div>
+  <div class="toc" style="margin-top:28px"><a href="#color">颜色与光谱型</a><a href="#life">恒星的一生</a><a href="#dead">致密星与黑洞</a><a href="#mag">星等与距离</a><a href="#bright">著名恒星</a><a href="#cluster">双星与星团</a></div>
+</div>
+
+<style>.spec{display:grid;gap:10px}.spec>div{display:grid;grid-template-columns:2.2em 9em minmax(0,1fr);gap:12px;align-items:center}.spec b{font-size:26px;font-family:"Noto Serif SC",serif}.spec i{display:block;height:36px;border-radius:8px}@media(max-width:600px){.spec>div{grid-template-columns:2em minmax(0,1fr)}.spec>div>span:last-child{grid-column:1/-1}}</style>
+<section id="color"><div class="wrap">
+  <h2>星星的颜色就是它的温度计</h2>
+  <p class="dim">就像烧红的铁块越热越白，恒星越热颜色越偏蓝。天文学家按温度从高到低把恒星分为 O、B、A、F、G、K、M 七个主要光谱型。英文口诀：“Oh Be A Fine Girl/Guy, Kiss Me”。</p>
+  <div class="spec" id="spec"></div>
+  <div class="fact"><b>反直觉：</b>夜空中“红色”的心宿二（大火）其实是一颗冷星，表面约 3500K；“蓝白色”的参宿七则高达 1 万多 K。古人说“七月流火”，指的正是大火星在农历七月黄昏开始西沉，暑热将退。</div>
+</div></section>
+
+<style>.path{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}.path>div{flex:1 1 150px;background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:14px;position:relative}.path>div b{display:block;color:#fff;margin-bottom:4px}.path>div small{color:var(--o3)}</style>
+<section id="life"><div class="wrap">
+  <h2>恒星的一生由质量决定</h2>
+  <p>所有恒星都诞生在寒冷的分子云中：云团某处密度变高，在引力作用下坍缩、升温，形成原恒星；当核心温度达到约 1000 万度，氢聚变点燃，一颗恒星就“出生”了。之后的命运，几乎完全取决于它出生时有多重。</p>
+  <div class="row" role="tablist"><button class="on" data-p="0" role="tab">像太阳一样的恒星</button><button data-p="1" role="tab">大质量恒星（8 倍太阳以上）</button><button data-p="2" role="tab">红矮星</button></div>
+  <div class="path" id="path"></div>
+  <p class="dim" style="margin-top:14px" id="pnote"></p>
+</div></section>
+
+<section id="dead"><div class="wrap">
+  <h2>恒星死后：白矮星、中子星和黑洞</h2>
+  <div class="grid">
+    <div class="card"><h3>白矮星</h3><p>类太阳恒星的最终归宿。质量和太阳相当，体积却只有地球大小，一茶匙物质重约 5 吨。它没有核聚变，只是慢慢冷却。质量上限约为 1.4 倍太阳质量，这个“钱德拉塞卡极限”由 24 岁的印度青年钱德拉塞卡在 1930 年推算出来。</p></div>
+    <div class="card"><h3>中子星</h3><p>大质量恒星超新星爆发后留下的核心，直径只有约 20 千米，质量却可达太阳的 1.4～2 倍以上。一茶匙重数十亿吨。高速旋转、发出规律射电脉冲的中子星叫<strong>脉冲星</strong>，1967 年由研究生乔瑟琳·贝尔发现。中国天眼 FAST 已发现上千颗新脉冲星。</p></div>
+    <div class="card"><h3>恒星级黑洞</h3><p>当核心质量超过约 3 倍太阳质量时，没有任何力能阻止它坍缩，形成连光都逃不出的黑洞。边界叫<strong>事件视界</strong>。2015 年 LIGO 首次直接探测到两个黑洞并合产生的引力波，2017 年获诺贝尔物理学奖。</p></div>
+    <div class="card"><h3>超大质量黑洞</h3><p>几乎每个大星系中心都有一个。银河系中心的人马座 A* 约为 400 万个太阳质量。事件视界望远镜（EHT）在 2019 年公布了人类第一张黑洞照片（M87*），2022 年公布了人马座 A* 的照片。</p></div>
+    <div class="card"><h3>超新星</h3><p>恒星死亡时的大爆炸，可以在几周内比整个星系还亮。公元 1054 年，北宋司天监记录了一颗“客星”，昼见如太白，23 天后才看不见——它的遗迹就是今天的蟹状星云。</p></div>
+    <div class="card"><h3>行星状星云</h3><p>和行星毫无关系！这个名字来自早期望远镜里它们像行星一样的圆盘外观。它其实是类太阳恒星晚年抛出的外层气体，被中心的白矮星照亮，例如环状星云、猫眼星云。</p></div>
+  </div>
+</div></section>
+
+<section id="mag"><div class="wrap">
+  <h2>星等：数字越小，星星越亮</h2>
+  <div class="two">
+    <div>
+      <p>两千多年前，古希腊天文学家喜帕恰斯把肉眼可见的星星分为 6 等：最亮的是 1 等，勉强能看到的是 6 等。现代天文学把它精确化了：<strong>每差 5 个星等，亮度相差 100 倍</strong>，所以每差 1 等约相差 2.512 倍。</p>
+      <p><strong>视星等</strong>是我们在地球上看到的亮度；<strong>绝对星等</strong>是假设把恒星放到 32.6 光年（10 秒差距）外时的亮度，用来比较恒星真正的发光本领。太阳视星等 -26.7，绝对星等只有 4.8，放到远处其实是颗不起眼的星。</p>
+      <p><strong>怎么测距离？</strong>近处的恒星用<strong>三角视差</strong>：地球绕太阳公转，近处的星相对背景会微微摆动，摆动越小越远。欧洲盖亚卫星已测量了近 20 亿颗恒星的位置。更远处则靠造父变星、Ia 型超新星等“标准烛光”。</p>
+    </div>
+    <div class="card"><h3>常见天体的视星等</h3><div id="mags"></div></div>
+  </div>
+</div></section>
+
+<section id="bright"><div class="wrap">
+  <h2>著名恒星档案</h2>
+  <div class="scroll"><table class="stack"><thead><tr><th>恒星</th><th>中国古名</th><th>星座</th><th>视星等</th><th>距离 (光年)</th><th>光谱型</th><th>看点</th></tr></thead><tbody>
+    <tr><td>天狼星</td><td>天狼</td><td>大犬座</td><td>-1.46</td><td>8.6</td><td>A1V</td><td>夜空中最亮的恒星，有一颗白矮星伴星</td></tr>
+    <tr><td>老人星</td><td>南极老人星</td><td>船底座</td><td>-0.74</td><td>约 310</td><td>A9II</td><td>全天第二亮，中国南方冬季贴近南方地平线，古人视为长寿象征</td></tr>
+    <tr><td>南门二</td><td>南门二</td><td>半人马座</td><td>-0.27</td><td>4.37</td><td>G2V+K1V</td><td>离太阳最近的恒星系统，包含比邻星</td></tr>
+    <tr><td>大角星</td><td>大角</td><td>牧夫座</td><td>-0.05</td><td>37</td><td>K1.5III</td><td>北天最亮的恒星，橙色巨星</td></tr>
+    <tr><td>织女星</td><td>织女一</td><td>天琴座</td><td>0.03</td><td>25</td><td>A0V</td><td>夏季大三角之一，约 1.2 万年后将成为北极星</td></tr>
+    <tr><td>参宿七</td><td>参宿七</td><td>猎户座</td><td>0.13</td><td>约 860</td><td>B8Ia</td><td>蓝白超巨星，光度约为太阳的 12 万倍</td></tr>
+    <tr><td>参宿四</td><td>参宿四</td><td>猎户座</td><td>0.0～1.6（变星）</td><td>约 550</td><td>M1-2Ia</td><td>红超巨星，未来可能爆发为超新星，2019 年曾“大变暗”</td></tr>
+    <tr><td>牛郎星</td><td>河鼓二</td><td>天鹰座</td><td>0.76</td><td>16.7</td><td>A7V</td><td>自转极快，约 9 小时一圈，被甩成扁球</td></tr>
+    <tr><td>心宿二</td><td>大火</td><td>天蝎座</td><td>约 1.0</td><td>约 550</td><td>M1.5Iab</td><td>红超巨星，“七月流火”的主角</td></tr>
+    <tr><td>北极星</td><td>勾陈一</td><td>小熊座</td><td>1.98</td><td>约 430</td><td>F7Ib</td><td>并不是最亮的星，但几乎不动，是指示正北的“灯塔”</td></tr>
+  </tbody></table></div>
+</div></section>
+
+<section id="cluster"><div class="wrap">
+  <h2>双星与星团：恒星很少独自生活</h2>
+  <div class="grid">
+    <div class="card"><h3>双星和聚星</h3><p>银河系中约一半类太阳恒星有伴星。北斗七星中的开阳和辅星，是古人测试视力的经典目标：能分辨出两颗，就说明眼力不错。</p></div>
+    <div class="card"><h3>疏散星团</h3><p>同一团分子云里诞生的年轻恒星“兄弟姐妹”，结构松散。最著名的是昴星团（中国古称“昴宿”，日本称“昴”），肉眼可见 6～7 颗，望远镜下有上千颗。</p></div>
+    <div class="card"><h3>球状星团</h3><p>几十万到上百万颗老年恒星紧紧抱成一个球，年龄多超过 100 亿年，是银河系最古老的居民之一。武仙座球状星团 M13 在夏季用双筒就能看到一个毛茸茸的光斑。</p></div>
+    <div class="card"><h3>变星</h3><p>亮度会变化的恒星。造父变星的光变周期与真实亮度有固定关系（1912 年勒维特发现），让哈勃得以测出仙女星系的距离，证明它在银河系之外。</p></div>
+  </div>
+</div></section>
+<div class="wrap next"></div>
+</main>
+
+<script src="assets/site.js"></script>
+<script>
+{
+// 光谱型
+const SP = [['O', '> 30,000 K', '蓝色', '#9bb0ff', '极少见、极亮，寿命只有几百万年。例：猎户座的参宿一 Aa（O9.5）'],
+  ['B', '10,000–30,000 K', '蓝白', '#aabfff', '参宿七、角宿一、昴星团中的亮星'],
+  ['A', '7,500–10,000 K', '白色', '#cad7ff', '天狼星、织女星、牛郎星'],
+  ['F', '6,000–7,500 K', '黄白', '#f8f7ff', '北极星、南河三'],
+  ['G', '5,200–6,000 K', '黄色', '#fff4ea', '太阳（G2）、南门二 A'],
+  ['K', '3,700–5,200 K', '橙色', '#ffd2a1', '大角星、毕宿五'],
+  ['M', '2,400–3,700 K', '红色', '#ffad6f', '参宿四、心宿二、比邻星——宇宙中约 3/4 的恒星是 M 型红矮星']];
+document.getElementById('spec').innerHTML = SP.map(s => '<div><b style="color:' + s[3] + '">' + s[0] + '</b><span>' + s[1] + '<br><span class="dim">' + s[2] + '</span></span><span><i style="background:linear-gradient(90deg,' + s[3] + ',transparent)"></i><span class="dim" style="font-size:15px">' + s[4] + '</span></span></div>').join('');
+
+// 赫罗图
+const ST = [
+  ['太阳', 5772, 4.83, '我们的恒星，一颗普通的 G2 型主序星，正处于约 100 亿年寿命的中年。'],
+  ['天狼星 A', 9940, 1.42, '夜空最亮恒星，A 型主序星，质量约为太阳的 2 倍，光度约 25 倍。'],
+  ['天狼星 B', 25000, 11.2, '天狼星的白矮星伴星，质量和太阳差不多，大小却和地球相当。1862 年首次被看到。'],
+  ['参宿四', 3600, -5.8, '红超巨星，如果放在太阳的位置，它的表面会延伸到火星轨道甚至更远。'],
+  ['参宿七', 12100, -7.0, '蓝白超巨星，光度约为太阳的 12 万倍。'],
+  ['织女星', 9600, .58, '天琴座主星，天文学上曾长期作为 0 等星的亮度标准。'],
+  ['心宿二', 3570, -5.3, '天蝎座的心脏，红超巨星。名字“Antares”意为“火星的对手”。'],
+  ['比邻星', 3042, 15.5, '离太阳最近的恒星，一颗暗弱的红矮星，肉眼看不见。它至少有一颗位于宜居带的行星。'],
+  ['大角星', 4290, -.3, '已离开主序的橙色巨星，未来的太阳也会变成这样。'],
+  ['天津四', 8500, -8.4, '天鹅座主星，光度可能是太阳的 10 万倍以上，是肉眼可见最遥远的亮星之一。'],
+  ['北极星', 6000, -3.6, '黄白超巨星，也是一颗造父变星。'],
+  ['波江座 40B', 16500, 11.0, '最容易用小望远镜看到的白矮星。']
+];
+const cv = document.getElementById('hr'), g = cv.getContext('2d');
+const W = 1000, H = 870, L = 90, Rr = 40, T = 30, B = 80;
+const X = te => L + (Math.log10(40000) - Math.log10(te)) / (Math.log10(40000) - Math.log10(2400)) * (W - L - Rr);
+const Y = m => T + (m + 10) / 27 * (H - T - B);
+const col = te => te > 25000 ? '#9bb0ff' : te > 10000 ? '#aabfff' : te > 7500 ? '#cad7ff' : te > 6000 ? '#f8f7ff' : te > 5200 ? '#fff4ea' : te > 3700 ? '#ffd2a1' : '#ffad6f';
+const bg = [];
+for (let i = 0; i < 900; i++) { // 主序带
+  const lt = Math.log10(2600) + Math.random() * (Math.log10(38000) - Math.log10(2600)); const te = 10 ** lt;
+  const m = 4.8 - (lt - Math.log10(5772)) * 15.5 + (Math.random() - .5) * 2.2; bg.push([te, m]); }
+for (let i = 0; i < 160; i++) { const te = 3500 + Math.random() * 2000; bg.push([te, 1.5 - Math.random() * 2.8 + (te - 3500) / 1200]); } // 巨星支
+for (let i = 0; i < 60; i++) { bg.push([3500 + Math.random() * 18000, -5 - Math.random() * 3.5]); } // 超巨星
+for (let i = 0; i < 90; i++) { const te = 6000 + Math.random() * 24000; bg.push([te, 10 + Math.random() * 3.2 + (25000 - te) / 9000]); } // 白矮星
+let sel = -1, pts = [];
+function draw() {
+  g.clearRect(0, 0, W, H);
+  g.fillStyle = '#0a0720'; g.fillRect(0, 0, W, H);
+  g.font = '22px "Noto Sans SC",sans-serif'; g.fillStyle = '#b3aed3'; g.textAlign = 'center';
+  [40000, 20000, 10000, 6000, 4000, 3000].forEach(te => { const x = X(te); g.fillText(te.toLocaleString() + 'K', x, H - 46); g.strokeStyle = 'rgba(255,255,255,.06)'; g.beginPath(); g.moveTo(x, T); g.lineTo(x, H - B); g.stroke(); });
+  g.fillText('← 更热        表面温度        更冷 →', W / 2, H - 12);
+  g.save(); g.translate(26, H / 2 - 20); g.rotate(-Math.PI / 2); g.fillText('← 更暗        光度        更亮 →', 0, 0); g.restore();
+  for (const s of bg) { g.fillStyle = col(s[0]); g.globalAlpha = .45; g.fillRect(X(s[0]), Y(s[1]), 2.4, 2.4); }
+  g.globalAlpha = 1;
+  g.font = '600 26px "Noto Sans SC",sans-serif';
+  g.fillStyle = 'rgba(79,209,197,.85)'; g.fillText('主序带', X(9000), Y(4.5));
+  g.fillStyle = 'rgba(255,107,139,.9)'; g.fillText('红巨星', X(4200), Y(-2.4)); g.fillText('超巨星', X(8000), Y(-9.3));
+  g.fillStyle = 'rgba(220,220,255,.85)'; g.fillText('白矮星', X(14000), Y(14.6));
+  pts = ST.map((s, i) => {
+    const x = X(s[1]), y = Y(s[2]), r = i === sel ? 13 : 9;
+    const gr = g.createRadialGradient(x, y, 0, x, y, r * 2.2); gr.addColorStop(0, col(s[1])); gr.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = gr; g.beginPath(); g.arc(x, y, r * 2.2, 0, 6.283); g.fill();
+    g.fillStyle = col(s[1]); g.beginPath(); g.arc(x, y, r * .6, 0, 6.283); g.fill();
+    if (i === sel) { g.strokeStyle = '#4fd1c5'; g.lineWidth = 3; g.beginPath(); g.arc(x, y, r + 6, 0, 6.283); g.stroke(); }
+    g.fillStyle = i === sel ? '#4fd1c5' : '#eceaf7'; g.font = '22px "Noto Sans SC",sans-serif'; g.textAlign = x > W - 160 ? 'right' : 'left';
+    g.fillText(s[0], x + (x > W - 160 ? -16 : 16), y + (s[0] === '心宿二' ? 30 : s[0] === '参宿四' ? -6 : 7));
+    return [x, y];
+  });
+}
+draw();
+cv.addEventListener('click', e => {
+  const b = cv.getBoundingClientRect(), k = W / b.width, x = (e.clientX - b.left) * k, y = (e.clientY - b.top) * k;
+  let bi = -1, bd = 1e9; pts.forEach((p, i) => { const d = Math.hypot(p[0] - x, p[1] - y); if (d < bd) { bd = d; bi = i; } });
+  if (bd > 60) return;
+  sel = bi; draw();
+  const s = ST[bi];
+  document.getElementById('sinfo').innerHTML = '<div class="dim">赫罗图上的恒星</div><h3 style="font-size:28px;color:' + col(s[1]) + '">' + s[0] + '</h3><p>表面温度约 <b>' + s[1].toLocaleString() + ' K</b>，绝对星等 <b>' + s[2] + '</b></p><p>' + s[3] + '</p><p class="dim">点击其他恒星继续查看。</p>';
+});
+
+// 演化路线
+const PATHS = [
+  [['分子云', '冷而暗的气体尘埃云', '几十万年'], ['原恒星', '坍缩升温，被尘埃包裹', '约 5000 万年'], ['主序星', '核心氢聚变成氦，稳定发光', '约 100 亿年'], ['红巨星', '核心氢耗尽，外层膨胀上百倍', '约 10 亿年'], ['行星状星云', '外层气体被吹散', '约 1 万年'], ['白矮星', '剩下的炽热核心慢慢冷却', '上万亿年']],
+  [['分子云', '质量巨大的云核', ''], ['大质量主序星', '燃烧极快，O/B 型蓝色恒星', '几百万到几千万年'], ['红超巨星', '核心一层层聚变出碳、氧、硅……直到铁', '几十万年'], ['核心坍缩', '铁无法再释放能量，核心在不到 1 秒内塌陷', '< 1 秒'], ['超新星爆发', '抛出重元素，亮过整个星系', '几周到几个月'], ['中子星 / 黑洞', '核心质量较小成为中子星，更大则成为黑洞', '']],
+  [['分子云', '小质量云核', ''], ['红矮星', '质量 0.08～0.5 个太阳，通体对流、慢慢燃烧', '上万亿年'], ['蓝矮星（理论）', '晚年可能变热变蓝', '尚未发生'], ['白矮星', '最终冷却熄灭', '']]
+];
+const NOTE = ['太阳目前约 46 亿岁，正处于主序阶段的中期。', '金、铂、铀等很多比铁重的元素，主要来自超新星和中子星并合（2017 年引力波事件 GW170817 证实了后者能产生大量重元素）。', '红矮星寿命长于宇宙目前的年龄（138 亿年），所以宇宙中还没有一颗红矮星“老死”。'];
+const pe = document.getElementById('path'), btns = document.querySelectorAll('[data-p]');
+function path(k) {
+  pe.innerHTML = PATHS[k].map((s, i) => '<div><small>第 ' + (i + 1) + ' 阶段' + (s[2] ? ' · ' + s[2] : '') + '</small><b>' + s[0] + '</b><span class="dim">' + s[1] + '</span></div>').join('');
+  document.getElementById('pnote').textContent = NOTE[k];
+  btns.forEach(b => { const o = +b.dataset.p === k; b.classList.toggle('on', o); b.setAttribute('aria-selected', o); });
+}
+btns.forEach(b => b.addEventListener('click', () => path(+b.dataset.p)));
+path(0);
+
+// 星等
+const M = [['太阳', -26.7], ['满月', -12.7], ['金星（最亮时）', -4.6], ['木星', -2.9], ['天狼星', -1.46], ['织女星', 0], ['北极星', 2], ['城市中肉眼极限', 3.5], ['暗夜肉眼极限', 6.5], ['双筒望远镜极限', 10], ['冥王星', 14.4], ['韦布望远镜深场', 31]];
+document.getElementById('mags').innerHTML = M.map(m => { const p = (m[1] + 27) / 61 * 100; return '<div style="display:grid;grid-template-columns:8.5em minmax(0,1fr) 3.5em;gap:8px;align-items:center;margin:6px 0"><span style="font-size:14px">' + m[0] + '</span><span style="height:8px;background:#2a2160;border-radius:4px;position:relative"><span style="position:absolute;left:' + p + '%;top:-4px;width:16px;height:16px;border-radius:50%;background:var(--o3);transform:translateX(-50%)"></span></span><b style="text-align:right">' + m[1] + '</b></div>'; }).join('');
+}
+</script>
+</body>
+</html>

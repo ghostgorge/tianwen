@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>星系与宇宙 · 天问</title>
+<meta name="claude:search" content="星系与宇宙科普页：旋转的银河系示意图、星系分类、大爆炸时间线、可拖动的宇宙日历、宇宙成分、红移与膨胀、系外行星探测方法、光速旅行计算器和宇宙未解之谜。深色星空风格。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<main>
+<style>
+.mw{display:grid;gap:24px;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);align-items:center}
+#mw{aspect-ratio:1.1}
+@media(max-width:860px){.mw{grid-template-columns:1fr}}
+</style>
+<div class="wrap hero">
+  <h1>星系与宇宙：我们住在一条“天河”里</h1>
+  <div class="mw">
+    <canvas id="mw" class="fig" width="1000" height="910" aria-label="银河系结构示意图"></canvas>
+    <div>
+      <p class="lead">夏夜横跨天空的那条朦胧光带，中国人叫它“银河”“天河”，西方叫“牛奶之路”。1610 年伽利略用望远镜发现，它是由无数暗弱恒星组成的。今天我们知道，那是我们从内部侧看自己所在的星系。</p>
+      <div class="stat">
+        <div><span>直径</span><b class="big" style="font-size:28px">约 10 万光年</b></div>
+        <div><span>恒星数</span><b class="big" style="font-size:28px">1000～4000 亿</b></div>
+        <div><span>太阳离银心</span><b class="big" style="font-size:28px">约 2.6 万光年</b></div>
+        <div><span>绕银心一圈</span><b class="big" style="font-size:28px">约 2.3 亿年</b></div>
+      </div>
+      <p class="dim">银河系是一个棒旋星系：中心是一根由老年恒星组成的“棒”，外面缠绕着旋臂，最中心盘踞着 400 万倍太阳质量的黑洞人马座 A*。太阳上一次处在现在这个位置时，恐龙才刚刚出现。</p>
+    </div>
+  </div>
+  <div class="toc" style="margin-top:28px"><a href="#types">星系分类</a><a href="#bang">大爆炸</a><a href="#cal">宇宙日历</a><a href="#dark">暗物质与暗能量</a><a href="#exo">系外行星</a><a href="#light">光速旅行</a><a href="#open">未解之谜</a></div>
+</div>
+
+<section id="types"><div class="wrap">
+  <h2>星系分类：螺旋、椭圆和不规则</h2>
+  <p class="dim">可观测宇宙中大约有 2 万亿个星系（另一些估算认为在数千亿量级）。1926 年哈勃按外观把它们分类，这套“音叉图”至今仍在使用。</p>
+  <div class="grid">
+    <div class="card"><h3>旋涡星系</h3><p>有明显的盘和旋臂，旋臂里有大量气体和年轻的蓝色恒星，是恒星诞生的“工厂”。例：仙女星系 M31、风车星系 M101。</p></div>
+    <div class="card"><h3>棒旋星系</h3><p>中心有一根恒星组成的“棒”，旋臂从棒的两端延伸出去。约三分之二的旋涡星系带棒，银河系就是其中之一。</p></div>
+    <div class="card"><h3>椭圆星系</h3><p>呈圆球到扁椭球形，几乎没有新的恒星形成，以老年红黄色恒星为主。最大的星系多是椭圆星系，常位于星系团中心，如 M87。</p></div>
+    <div class="card"><h3>透镜状星系</h3><p>介于旋涡和椭圆之间：有盘但没有旋臂，气体基本耗尽。例：纺锤星系 NGC 5866。</p></div>
+    <div class="card"><h3>不规则星系与矮星系</h3><p>没有固定形状，常因引力相互作用而变形。南半球肉眼可见的大、小麦哲伦云就是银河系的卫星星系。</p></div>
+    <div class="card"><h3>碰撞与并合</h3><p>星系会相撞！仙女星系正以约 110 千米/秒的速度靠近我们，数十亿年后可能与银河系并合。别担心：恒星之间距离太大，几乎不会直接相撞。</p></div>
+  </div>
+</div></section>
+
+<section id="bang"><div class="wrap">
+  <h2>宇宙大爆炸：一切从 138 亿年前开始</h2>
+  <div class="two">
+    <div>
+      <p>“大爆炸”并不是空间中某一点的爆炸，而是<strong>空间本身</strong>从一个极热、极密的状态开始膨胀。支持它的三大证据是：</p>
+      <p><strong>① 星系退行。</strong>1929 年哈勃发现，越远的星系远离我们越快（哈勃定律），宇宙在膨胀。<br><strong>② 宇宙微波背景辐射。</strong>1965 年彭齐亚斯和威尔逊意外接收到来自四面八方的微弱微波，这是大爆炸约 38 万年后留下的“余晖”，如今温度只有 2.725K。<br><strong>③ 轻元素丰度。</strong>理论预言宇宙早期应形成约 75% 的氢和约 25% 的氦，与观测高度吻合。</p>
+    </div>
+    <div class="tl">
+      <div><time>0</time>大爆炸，时间与空间开始。</div>
+      <div><time>10⁻³⁶～10⁻³² 秒</time>暴胀：宇宙在极短时间内膨胀了至少 10²⁶ 倍（理论假说，尚待直接证据）。</div>
+      <div><time>约 3 分钟</time>质子和中子结合成氦等轻元素原子核。</div>
+      <div><time>约 38 万年</time>电子与原子核结合成原子，光子终于能自由穿行——宇宙变“透明”，留下微波背景辐射。</div>
+      <div><time>约 1～2 亿年后</time>第一代恒星点亮，结束“宇宙黑暗时代”。</div>
+      <div><time>约 3 亿年内</time>韦布望远镜已观测到这一时期的星系，如 JADES-GS-z14-0，比预期更亮、更多。</div>
+      <div><time>约 92 亿年</time>太阳系形成。</div>
+      <div><time>约 50 亿年前起</time>暗能量开始主导，宇宙膨胀由减速转为加速。</div>
+      <div><time>138 亿年</time>今天。</div>
+    </div>
+  </div>
+</div></section>
+
+<style>
+#calbar{position:relative;height:70px;margin:30px 0 10px;background:linear-gradient(90deg,#2a2160,#3a2a7a 60%,#ff6b8b);border-radius:10px}
+#calbar i{position:absolute;top:0;bottom:0;width:2px;background:#fff}
+.mon{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));font-size:13px;color:var(--dim);text-align:center}
+</style>
+<section id="cal"><div class="wrap">
+  <h2>宇宙日历：把 138 亿年压缩成一年</h2>
+  <p class="dim">天文学家卡尔·萨根推广的经典比喻：大爆炸发生在 1 月 1 日零点，今天是 12 月 31 日午夜。在这个日历里，1 天约等于 3780 万年，1 秒约等于 437 年。</p>
+  <div id="calbar"></div>
+  <div class="mon"><span>1月</span><span>2月</span><span>3月</span><span>4月</span><span>5月</span><span>6月</span><span>7月</span><span>8月</span><span>9月</span><span>10月</span><span>11月</span><span>12月</span></div>
+  <div class="row" style="margin-top:20px" id="calbtn"></div>
+  <div class="card" style="margin-top:16px"><div class="big" id="cdate" style="font-size:30px"></div><p id="ctext" style="margin:8px 0 0"></p></div>
+</div></section>
+
+<style>.comp{display:flex;height:64px;border-radius:12px;overflow:hidden;margin:20px 0}.comp div{display:flex;align-items:center;justify-content:center;font-weight:700;color:#120d2a;font-size:15px;text-align:center;padding:0 4px}</style>
+<section id="dark"><div class="wrap">
+  <h2>宇宙里 95% 的东西，我们还不知道是什么</h2>
+  <div class="comp"><div style="flex:68;background:#4fd1c5">暗能量 约 68%</div><div style="flex:27;background:#ff6b8b">暗物质 约 27%</div><div style="flex:5;background:#ffd27a">5%</div></div>
+  <p class="dim" style="margin-top:-8px">黄色那一小段，才是构成恒星、行星和我们的普通物质（普朗克卫星数据）。</p>
+  <div class="two">
+    <div class="card"><h3>暗物质</h3><p>不发光、不吸收光，却有引力。1930 年代兹威基发现星系团里的星系跑得太快；1970 年代薇拉·鲁宾发现星系外围的恒星转得和内部一样快，都说明存在大量“看不见的质量”。引力透镜和宇宙微波背景也支持它的存在。它是什么粒子？至今没人知道。中国的“悟空”号暗物质粒子探测卫星（2015 年发射）和锦屏地下实验室都在寻找它。</p></div>
+    <div class="card"><h3>暗能量</h3><p>1998 年，两个团队通过观测遥远的 Ia 型超新星，发现宇宙膨胀在加速，获得 2011 年诺贝尔物理学奖。驱动加速的未知因素被称为暗能量。2024～2025 年，暗能量光谱仪（DESI）的结果暗示暗能量可能随时间变化，而不是爱因斯坦设想的“宇宙学常数”，这一线索仍需更多数据确认。</p></div>
+  </div>
+</div></section>
+
+<section id="exo"><div class="wrap">
+  <h2>系外行星：别的太阳也有地球吗？</h2>
+  <p>1995 年，马约尔和奎洛兹发现了第一颗绕类太阳恒星运行的系外行星——飞马座 51b，获 2019 年诺贝尔物理学奖。到 2025 年，NASA 系外行星档案中确认的系外行星已<strong>超过 6000 颗</strong>，平均每颗恒星至少有一颗行星。</p>
+  <div class="grid">
+    <div class="card"><h3>凌星法</h3><p>行星从恒星前经过时，恒星亮度会轻微下降。开普勒和 TESS 卫星用这种方法发现了大多数系外行星。</p></div>
+    <div class="card"><h3>视向速度法</h3><p>行星拉着恒星微微摆动，使恒星光谱周期性地红移、蓝移。第一颗系外行星就是这样发现的。</p></div>
+    <div class="card"><h3>直接成像</h3><p>用日冕仪挡住恒星的强光，直接拍下行星。适合离恒星远、年轻炽热的大行星。</p></div>
+    <div class="card"><h3>微引力透镜</h3><p>前景恒星及其行星的引力像放大镜一样短暂放大背景星的光，能发现很远、很暗的行星。</p></div>
+  </div>
+  <div class="fact"><b>宜居带：</b>距恒星不远不近、表面可能存在液态水的区域，俗称“金发姑娘区”。著名的 TRAPPIST-1 系统有 7 颗地球大小的行星，其中 3 颗位于宜居带。韦布望远镜正在分析这些行星的大气，寻找水、二氧化碳甚至生命迹象。</div>
+</div></section>
+
+<section id="light"><div class="wrap">
+  <h2>光速旅行计算器</h2>
+  <p class="dim">光每秒走 299,792 千米。选一个目的地，看看光和人类最快的探测器分别要飞多久。</p>
+  <div class="card">
+    <div class="row"><label for="dest">目的地</label><select id="dest"></select></div>
+    <div class="two" style="margin-top:16px">
+      <div><div class="dim">光需要</div><div class="big" id="lt"></div></div>
+      <div><div class="dim">以旅行者 1 号的速度（约 17 千米/秒）需要</div><div class="big" id="vt"></div></div>
+    </div>
+    <p class="dim" id="dnote" style="margin-top:12px"></p>
+  </div>
+</div></section>
+
+<section id="open"><div class="wrap">
+  <h2>仍在追问的宇宙之谜</h2>
+  <div class="grid">
+    <div class="card"><h3>哈勃常数危机</h3><p>用宇宙微波背景推算的膨胀速率（约 67 千米/秒/百万秒差距）和用近处造父变星、超新星测得的数值（约 73）对不上。是测量误差，还是需要新物理？</p></div>
+    <div class="card"><h3>暗物质是什么粒子？</h3><p>弱相互作用大质量粒子（WIMP）、轴子、原初黑洞……几十年的直接探测实验都还没有确定的信号。</p></div>
+    <div class="card"><h3>我们是孤独的吗？</h3><p>火星的古老湖床、木卫二和土卫二的冰下海洋、系外行星的大气，都是寻找生命迹象的前线。</p></div>
+    <div class="card"><h3>黑洞信息悖论</h3><p>霍金辐射会让黑洞慢慢蒸发，那么掉进去的信息去哪了？这是量子力学与广义相对论之间最尖锐的矛盾之一。</p></div>
+    <div class="card"><h3>宇宙的最终命运</h3><p>如果暗能量保持不变，宇宙将永远加速膨胀、逐渐冷寂（“热寂”）；如果它会变化，结局可能完全不同。</p></div>
+    <div class="card"><h3>早期星系为何长得这么快？</h3><p>韦布望远镜在宇宙诞生几亿年内就看到了明亮的大星系，模型需要解释它们如何这么快形成。</p></div>
+  </div>
+</div></section>
+<div class="wrap next"></div>
+</main>
+
+<script src="assets/site.js"></script>
+<script>
+{
+// 银河系
+const cv = document.getElementById('mw'), g = cv.getContext('2d'), W = 1000, H = 910, cx = W / 2, cy = H / 2;
+const S = [];
+for (let i = 0; i < 9000; i++) {
+  const arm = i % 4, t = Math.random() ** .8 * 3.4;
+  const r = 40 + t * 120 + (Math.random() - .5) * 40;
+  const a = t * 1.25 + arm * Math.PI / 2 + (Math.random() - .5) * .5;
+  S.push([r, a, i % 5 === 0 ? '255,150,180' : i % 3 ? '170,200,255' : '255,230,190', Math.random() * 1.8 + .6]);
+}
+for (let i = 0; i < 2500; i++) { const r = Math.random() ** 2 * 150, a = Math.random() * 6.283; S.push([r, a, '255,220,170', 1.6, 1]); }
+let rot = 0; const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function draw() {
+  g.clearRect(0, 0, W, H); g.fillStyle = '#0a0720'; g.fillRect(0, 0, W, H);
+  const gr = g.createRadialGradient(cx, cy, 0, cx, cy, 200); gr.addColorStop(0, 'rgba(255,230,180,.9)'); gr.addColorStop(.4, 'rgba(255,170,120,.25)'); gr.addColorStop(1, 'rgba(0,0,0,0)');
+  g.fillStyle = gr; g.beginPath(); g.ellipse(cx, cy, 220, 170, 0, 0, 6.283); g.fill();
+  g.save(); g.translate(cx, cy); g.rotate(rot);
+  // 棒
+  g.fillStyle = 'rgba(255,215,160,.35)'; g.beginPath(); g.ellipse(0, 0, 150, 45, .5, 0, 6.283); g.fill();
+  for (const s of S) { g.fillStyle = 'rgba(' + s[2] + ',.55)'; const x = Math.cos(s[1]) * s[0], y = Math.sin(s[1]) * s[0]; if (s[4]) { const x2 = x * Math.cos(.5) - y * .35 * Math.sin(.5), y2 = x * Math.sin(.5) + y * .35 * Math.cos(.5); g.fillRect(x2, y2, s[3], s[3]); } else g.fillRect(x, y, s[3], s[3]); }
+  // 太阳位置（约 2.6 万光年，按 5 万光年半径约 430 px 计）
+  const sa = 2.3, sr = 223;
+  const sx = Math.cos(sa) * sr, sy = Math.sin(sa) * sr;
+  g.restore();
+  const X = cx + sx * Math.cos(rot) - sy * Math.sin(rot), Y = cy + sx * Math.sin(rot) + sy * Math.cos(rot);
+  g.strokeStyle = '#4fd1c5'; g.lineWidth = 3; g.beginPath(); g.arc(X, Y, 12, 0, 6.283); g.stroke();
+  g.fillStyle = '#4fd1c5'; g.beginPath(); g.arc(X, Y, 4, 0, 6.283); g.fill();
+  g.font = '600 26px "Noto Sans SC",sans-serif'; g.textAlign = 'left'; g.fillText('太阳（你在这里）', X + 20, Y + 8);
+  g.fillStyle = '#ffd27a'; g.textAlign = 'center'; g.fillText('银心 · 人马座 A*', cx, cy - 26);
+  g.fillStyle = '#b3aed3'; g.font = '22px "Noto Sans SC",sans-serif'; g.fillText('示意图，旋臂结构根据射电与红外巡天重建', cx, H - 24);
+  g.strokeStyle = 'rgba(255,255,255,.4)'; g.lineWidth = 2; g.beginPath(); g.moveTo(cx - 430, H - 70); g.lineTo(cx + 430, H - 70); g.stroke();
+  g.fillText('约 10 万光年', cx, H - 80);
+}
+function loop() { rot -= .0008; draw(); requestAnimationFrame(loop); }
+if (still) draw(); else loop();
+
+// 宇宙日历
+const AGE = 13.8e9;
+const EV = [
+  [13.8e9, '大爆炸', '时间、空间、能量的起点。'],
+  [13.5e9, '第一代恒星和星系', '宇宙黑暗时代结束。'],
+  [10e9, '银河系盘面成形', '更早的银河系“原型”已存在，盘面逐渐形成。'],
+  [4.6e9, '太阳系诞生', '分子云坍缩，太阳点燃。'],
+  [4.54e9, '地球形成', '原行星吸积成长。'],
+  [3.8e9, '最早的生命', '最古老的生命证据出现在约 37～38 亿年前。'],
+  [2.4e9, '大氧化事件', '蓝细菌的光合作用让大气中开始积累氧气。'],
+  [5.4e8, '寒武纪生命大爆发', '复杂多细胞动物迅速多样化。'],
+  [2.3e8, '恐龙出现', ''],
+  [6.6e7, '恐龙灭绝', '小行星撞击墨西哥尤卡坦半岛。'],
+  [3e5, '现代智人出现', ''],
+  [5000, '文字与有记载的历史', '甲骨文中已有日食、月食和新星的记录。'],
+  [57, '人类登上月球', '1969 年，阿波罗 11 号。']
+];
+const bar = document.getElementById('calbar');
+bar.innerHTML = EV.map((e, i) => '<i style="left:' + ((AGE - e[0]) / AGE * 100) + '%"></i>').join('');
+function cdate(ago) {
+  const f = (AGE - ago) / AGE, sec = f * 365 * 86400;
+  const d = new Date(2027, 0, 1); d.setTime(d.getTime() + sec * 1000);
+  const left = 365 * 86400 - sec;
+  let s = (d.getMonth() + 1) + ' 月 ' + d.getDate() + ' 日';
+  if (left < 86400) { const h = String(d.getHours()).padStart(2, '0'), m = String(d.getMinutes()).padStart(2, '0'), ss = String(d.getSeconds()).padStart(2, '0'); s += ' ' + h + ':' + m + ':' + ss; }
+  if (left < 60 && left > 0) s += '（午夜前 ' + left.toFixed(1) + ' 秒）';
+  return s;
+}
+const cb = document.getElementById('calbtn');
+cb.innerHTML = EV.map((e, i) => '<button data-i="' + i + '">' + e[1] + '</button>').join('');
+function cal(i) {
+  const e = EV[i];
+  document.getElementById('cdate').textContent = cdate(e[0]) + ' · ' + e[1];
+  const ago = e[0] >= 1e8 ? (e[0] / 1e8).toFixed(e[0] % 1e8 ? 1 : 0) + ' 亿年前' : e[0] >= 1e4 ? (e[0] / 1e4) + ' 万年前' : e[0] + ' 年前';
+  document.getElementById('ctext').textContent = '真实时间：约 ' + ago.replace('.0 ', ' ') + '。' + e[2];
+  cb.querySelectorAll('button').forEach((b, k) => b.classList.toggle('on', k === i));
+}
+cb.addEventListener('click', e => { const b = e.target.closest('button'); if (b) cal(+b.dataset.i); });
+cal(3);
+
+// 光速旅行
+const D = [
+  ['月球', 3.844e5, '阿波罗飞船约 3 天到达。'],
+  ['太阳', 1.496e8, '我们看到的永远是 8 分多钟前的太阳。'],
+  ['火星（平均距离）', 2.25e8, '与地球距离在 5500 万到 4 亿千米之间变化，所以火星探测器要等约 26 个月一次的发射窗口。'],
+  ['木星', 7.78e8, ''],
+  ['海王星', 4.5e9, '旅行者 2 号 1977 年发射，1989 年才飞掠海王星。'],
+  ['旅行者 1 号（2026 年底）', 2.59e10, '人类飞得最远的探测器，预计 2026 年 11 月前后距离地球达到 1 光日。'],
+  ['比邻星', 4.01e13, '离太阳最近的恒星。'],
+  ['天狼星', 8.14e13, ''],
+  ['北极星', 4.1e15, ''],
+  ['银河系中心', 2.46e17, ''],
+  ['仙女星系', 2.37e19, '肉眼能看到的最远天体之一，你看到的是 250 万年前的光。'],
+  ['可观测宇宙边缘（现在距离）', 4.4e23, '光其实永远到不了——空间膨胀会把它越拉越远。']
+];
+const ds = document.getElementById('dest');
+ds.innerHTML = D.map((d, i) => '<option value="' + i + '">' + d[0] + '</option>').join('');
+const fmt = s => {
+  if (s < 60) return s.toFixed(s < 10 ? 2 : 1) + ' 秒';
+  if (s < 3600) return (s / 60).toFixed(1) + ' 分钟';
+  if (s < 86400 * 2) return (s / 3600).toFixed(1) + ' 小时';
+  const y = s / 31557600;
+  if (y < 1) return (s / 86400).toFixed(0) + ' 天';
+  if (y < 1e4) return y.toFixed(y < 10 ? 1 : 0) + ' 年';
+  if (y < 1e8) return (y / 1e4).toFixed(1) + ' 万年';
+  return (y / 1e8).toFixed(1) + ' 亿年';
+};
+function lc() { const d = D[+ds.value]; document.getElementById('lt').textContent = fmt(d[1] / 299792); document.getElementById('vt').textContent = fmt(d[1] / 17); document.getElementById('dnote').textContent = '距离约 ' + d[1].toExponential(2).replace('e+', ' × 10^') + ' 千米。' + d[2]; }
+ds.addEventListener('change', lc); ds.value = 6; lc();
+}
+</script>
+</body>
+</html>
